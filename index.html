@@ -57,6 +57,10 @@ a{color:var(--gold-soft)}
 }
 .enterbtn:active{transform:scale(.98)}
 .kstime{font-family:"Bricolage Grotesque",sans-serif; font-size:19px; color:var(--gold-soft)}
+/* Maggi's welcome comes AFTER the entry scroll: her card waits, unseen,
+   while the page holds and glides down, then fades in as the scroll rests. */
+#maggiCard{transition:opacity .9s ease, transform .9s ease}
+#maggiCard.welcome-waiting{opacity:0; visibility:hidden; transform:translateY(12px)}
 
 /* ===== SOUND — small floating toggle (the dark floor bar is gone;
    the floor hero itself now sits at the very top) ===== */
@@ -111,13 +115,41 @@ a{color:var(--gold-soft)}
 figure.photo{margin:16px 0}
 figure.photo img{width:100%; border-radius:14px; display:block; border:1px solid rgba(233,184,58,.3)}
 figure.photo figcaption{font-size:15.5px; color:#d8c690; padding-top:7px; line-height:1.5}
-.kick{font-size:14px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-soft)}
+.kick{font-size:14px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--gold-soft); line-height:1.55}
 h1,h2{font-family:"Bricolage Grotesque",sans-serif; line-height:1.02; margin:.25em 0 .35em}
+/* ===== TYPESETTING SWEEP — every heading line is deliberate:
+   titles and kickers break only where the markup says, never mid-phrase ===== */
+h1,h2,h3,.bigquote,.vtitle,.pickbtn b{text-wrap:balance}
+p{text-wrap:pretty}
+.hero .cap h1{white-space:nowrap; font-size:clamp(38px,10.5vw,60px)}
+.numbanner .kick .kline{display:block; white-space:nowrap}
+.numbanner h2 .tline{display:block; white-space:nowrap}
+.numbanner>div:last-child{min-width:0}
+.doorsign{white-space:normal; max-width:calc(100% - 28px); line-height:1.25; font-size:20px}
+@media(max-width:430px){
+  .numbanner{gap:12px; padding:20px 16px 2px}
+  .numbanner .bignum{font-size:62px}
+  .numbanner .kick{font-size:11.5px; letter-spacing:.12em; line-height:1.6}
+  .numbanner h2{font-size:34px; line-height:1.04}
+  .numbanner .numtheme{font-size:16.5px}
+  .doorsign{font-size:18px}
+  .doorhead .dh-t h3{font-size:23px; line-height:1.15}
+  h3{font-size:23px; line-height:1.2}
+  .vidpanel .vtitle{font-size:20px}
+}
 h1{font-size:clamp(44px,12vw,60px); font-weight:800}
 h2{font-size:clamp(36px,9.5vw,48px); font-weight:800}
 h3{font-family:"Bricolage Grotesque",sans-serif; font-size:25px; margin:1.1em 0 .35em}
 p{font-size:19px; line-height:1.6; color:#f3e9cd}
 .lede{font-size:22px}
+/* ===== HEADLINE BLOCK — the world's introduction, three lines, each
+   on its own line, never wrapping (the floor-hero rule) ===== */
+.headline{margin:4px 0 16px; text-align:center}
+.headline .hl1{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:46px; line-height:1; color:#ffffff; letter-spacing:.16em; white-space:nowrap}
+.headline .hl2{font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:23px; line-height:1.3; color:var(--paper); white-space:nowrap; margin-top:7px}
+.headline .hl3{font-size:26px; font-weight:600; line-height:1.4; color:var(--gold-soft); margin:10px 0 0; text-align:left}
+.smallbio{font-size:22px; font-weight:500; line-height:1.5; color:var(--gold); text-align:left; margin:0 0 8px}
+.centenary{font-size:15px; font-weight:500; line-height:1.5; color:var(--gold); text-align:left; margin:0 0 16px}
 section.body{padding:18px 20px 4px}
 .hand{font-family:"Caveat",cursive; font-size:29px; color:var(--gold-soft); line-height:1.25}
 .pillrow{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0}
@@ -153,7 +185,7 @@ section.body{padding:18px 20px 4px}
 .floorfoot a{font-weight:600}
 .nextbtn{display:block; width:calc(100% - 40px); margin:16px 20px 4px; padding:16px; background:var(--gold); color:#241a02; border:0; border-radius:14px; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:20px; box-shadow:0 8px 24px rgba(0,0,0,.45)}
 .nextbtn:active{transform:scale(.98)}
-.numbanner{display:flex; gap:16px; align-items:center; padding:22px 20px 2px}
+.numbanner{display:flex; gap:16px; align-items:flex-start; padding:22px 20px 12px; position:sticky; top:0; z-index:8; border-bottom:1px solid rgba(233,184,58,.22); box-shadow:0 16px 24px -20px rgba(0,0,0,.9)}
 .bignum{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:88px; line-height:.9; color:var(--gold); text-shadow:0 0 26px rgba(233,184,58,.45); flex:0 0 auto}
 .numtheme{font-size:17.5px; color:#d8c690; margin:.1em 0 0}
 .roomblock{margin:18px 14px; border:1.5px solid rgba(233,184,58,.35); border-radius:16px; background:rgba(0,0,0,.30); overflow:hidden}
@@ -189,6 +221,20 @@ section.body{padding:18px 20px 4px}
 .f-9{background:linear-gradient(180deg,#0d2b3d,#071620 70%)}
 .f-10{background:linear-gradient(180deg,#3a0d0d,#1e0707 70%)}
 .f-11{background:linear-gradient(180deg,#241048,#120826 70%)}
+/* The floor banner — big floor number and floor name — is NOT supposed to
+   scroll: it stays pinned at the top of the room while the floor's content
+   glides beneath it. Each floor's banner wears that floor's own colour. */
+.f-1 .numbanner{background:#3d2c07}
+.f-2 .numbanner{background:#2a1408}
+.f-3 .numbanner{background:#33121a}
+.f-4 .numbanner{background:#123d24}
+.f-5 .numbanner{background:#2b0606}
+.f-6 .numbanner{background:#0f3020}
+.f-7 .numbanner{background:#14351f}
+.f-8 .numbanner{background:#3a2c07}
+.f-9 .numbanner{background:#0d2b3d}
+.f-10 .numbanner{background:#3a0d0d}
+.f-11 .numbanner{background:#241048}
 /* pick-your-floor directory */
 .pickgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0}
 .pickbtn{background:#0a0500; border:2px solid #4a3a14; color:var(--paper); border-radius:14px; padding:12px 12px 10px; text-align:left; min-height:74px}
@@ -208,19 +254,79 @@ section.body{padding:18px 20px 4px}
 .sitelist li{padding:9px 0; border-bottom:1px dashed rgba(233,184,58,.25); font-size:17px}
 .sitelist li:last-child{border-bottom:0}
 /* ===== PANEL ===== */
-.panel{flex:0 0 auto; z-index:30; background:linear-gradient(180deg,#241b0d,#14100a); border-top:2px solid var(--gold); padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+/* The panel rides HIGH and BIG (Master Paul, Dec 6): the phone's floating
+   bottom toolbar covers the lowest ~85px of the screen, so the panel
+   carries ~100px of bottom clearance (plus the device safe-area inset)
+   to keep BOTH rows of floor buttons and the footer line clear above
+   that bar — and the buttons themselves are tall, wide-gapped targets
+   with big numbers and labels, easy to press with a big finger. */
+.panel{flex:0 0 auto; z-index:30; background:linear-gradient(180deg,#241b0d,#14100a); border-top:2px solid var(--gold); padding:10px 12px calc(100px + env(safe-area-inset-bottom))}
 .panel .label{font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:#c9b273; text-align:center; margin-bottom:8px; font-weight:700}
-.floors{display:grid; grid-template-columns:repeat(6,1fr); gap:7px}
-.fbtn{background:#0a0500; border:2px solid #4a3a14; color:var(--paper); border-radius:12px; padding:6px 2px 5px; min-height:58px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; transition:.15s}
-.fbtn .n{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:21px; line-height:1; color:var(--gold-soft)}
-.fbtn .t{font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; color:#cbbd8d; text-align:center; line-height:1.15}
+.floors{display:grid; grid-template-columns:repeat(6,1fr); gap:9px}
+.fbtn{background:#0a0500; border:2px solid #4a3a14; color:var(--paper); border-radius:12px; padding:10px 2px 9px; min-height:66px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; transition:.15s}
+.fbtn .n{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:25px; line-height:1; color:var(--gold-soft)}
+.fbtn .t{font-size:11px; letter-spacing:.03em; text-transform:uppercase; color:#cbbd8d; text-align:center; line-height:1.2}
 .fbtn:active{transform:scale(.95)}
 .fbtn.here{border-color:var(--gold); background:#3a2c08; box-shadow:0 0 0 2px rgba(233,184,58,.35), 0 0 18px rgba(233,184,58,.35)}
 .fbtn.here .n{color:var(--gold)}
-.panelrow{display:flex; gap:8px; margin-top:8px}
-.doorbtn{flex:1; background:#0a0500; border:1.5px solid #4a3a14; color:var(--gold-soft); border-radius:10px; font-weight:700; font-size:15.5px; min-height:44px}
-.mocktag{text-align:center; font-size:12px; color:#8f7f52; padding-top:7px}
-@media (prefers-reduced-motion: reduce){ .door{transition-duration:.15s} .car.travelling .room{animation:none} .floor.active{animation:none} }
+.mocktag{text-align:center; font-size:12px; color:#8f7f52; padding-top:8px}
+/* Floor 7 settled points: the big 7 sits a little higher, and its kicker
+   holds on ONE line — type shrunk until the whole line fits a phone. */
+.f-7 .bignum{transform:translateY(-10px)}
+.numbanner .kick.kick-one{white-space:nowrap; font-size:10.5px; letter-spacing:.05em; line-height:1.4}
+/* ===== LOADING PAGE — first page of the world ===== */
+.loader{
+  position:absolute; inset:0; z-index:80; background:#070503; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:18px;
+  padding:30px 22px calc(20px + env(safe-area-inset-bottom));
+  transition:opacity .6s ease;
+}
+.loader.done{opacity:0; pointer-events:none}
+.loader.gone{display:none}
+/* The ENTER ME cover radiates a little: soft, slow gold rings ripple
+   gently outward around it — quiet waves, never loud. */
+.loader .coverwrap{position:relative; width:min(74vw,300px); flex:0 1 auto; margin-top:2dvh}
+.loader .coverwrap .ring{
+  position:absolute; inset:0; border-radius:16px; pointer-events:none;
+  border:2px solid rgba(233,184,58,.5);
+  animation:ringPulse 3.9s ease-out infinite;
+}
+.loader .coverwrap .ring.r2{animation-delay:1.3s}
+.loader .coverwrap .ring.r3{animation-delay:2.6s}
+@keyframes ringPulse{
+  0%{transform:scale(1); opacity:.5}
+  70%{opacity:.1}
+  100%{transform:scale(1.24); opacity:0}
+}
+.loader .covercard{
+  position:relative; width:100%; border-radius:14px; overflow:hidden;
+  border:2px solid rgba(233,184,58,.65);
+  box-shadow:0 18px 50px rgba(0,0,0,.75), 0 0 34px rgba(233,184,58,.18);
+  animation:coverGlow 3.9s ease-in-out infinite alternate;
+}
+@keyframes coverGlow{
+  from{box-shadow:0 18px 50px rgba(0,0,0,.75), 0 0 22px rgba(233,184,58,.12)}
+  to{box-shadow:0 18px 50px rgba(0,0,0,.75), 0 0 44px rgba(233,184,58,.26)}
+}
+.loader .covercard img{width:100%; height:100%; max-height:54dvh; object-fit:cover; display:block}
+/* The loading line itself: a gold line that sweeps slow all the way
+   around the cover — one full sweep, twelve seconds, no hurry. */
+.loader .coverwrap .sweep{position:absolute; inset:-6px; width:calc(100% + 12px); height:calc(100% + 12px); pointer-events:none; z-index:3; overflow:visible}
+.loader .coverwrap .sweep rect{fill:none; stroke:var(--gold); stroke-width:2.5; stroke-linecap:round; stroke-dasharray:100; stroke-dashoffset:100; animation:sweepAround 12s linear forwards; filter:drop-shadow(0 0 6px rgba(233,184,58,.55))}
+@keyframes sweepAround{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.loader .loadworld{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:30px; color:var(--gold-soft); letter-spacing:.02em; text-align:center; line-height:1.1}
+.loader .loadtop{font-family:"Bricolage Grotesque",sans-serif; font-weight:700; font-size:21px; color:var(--gold-soft); letter-spacing:.03em; text-align:center; line-height:1.15; flex:0 0 auto}
+/* Bottom of the loading page: the word “loading” — once, plain — beside the bar,
+   at the very bottom; Maggi's yin-yang sits in the centre above it. */
+.loader .loadbottom{margin-top:0; display:flex; flex-direction:column; align-items:center; gap:15px; flex:0 0 auto}
+.loader .loadrow{display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap}
+.loader .loadword{font-family:"Bricolage Grotesque",sans-serif; font-weight:600; font-size:16.5px; color:var(--gold-soft); letter-spacing:.05em; white-space:nowrap; min-height:1.3em}
+.loader .loadbar{width:min(44vw,190px); height:5px; border-radius:99px; background:rgba(233,184,58,.18); overflow:hidden; flex:0 0 auto}
+.loader .loadbar i{display:block; height:100%; width:0; border-radius:99px; background:var(--gold); animation:loadfill 12s linear forwards}
+@keyframes loadfill{from{width:0}to{width:100%}}
+.loader .yinyang{width:72px; height:72px; flex:0 0 auto; margin-top:auto; margin-bottom:auto; animation:yySpin 26s linear infinite; filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+@keyframes yySpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .door{transition-duration:.15s} .car.travelling .room{animation:none} .floor.active{animation:none} .loader .yinyang{animation:none} .loader .coverwrap .ring{animation:none; opacity:0} .loader .covercard{animation:none} .loader .loadbar i{animation-duration:.3s} .loader .coverwrap .sweep rect{animation-duration:.3s} }
 </style>
 </head>
 <body>
@@ -228,8 +334,23 @@ section.body{padding:18px 20px 4px}
      on her own website. It starts only after the visitor's first tap, plays
      twice, fades out near the end of the second play, then stops for good. -->
 <audio id="musicBox" src="assets/music-box.mp3" preload="auto"></audio>
+<!-- A short, soft two-note arrival chime (new file, assets/arrival-chime.mp3 —
+     not the old elevator whoosh). Played once per floor arrival, never on
+     taps, never looping, and silent whenever the Sound toggle is off. -->
+<audio id="doorChime" src="assets/arrival-chime.mp3" preload="auto"></audio>
 
 <div class="stage" id="stage">
+
+  <!-- ============ LOADING PAGE — opens first, before the world ============ -->
+  <div class="loader" id="loader" role="status" aria-label="Loading Mojiba's World">
+    <div class="loadtop"><span style="color:var(--red-bright)">Count</span> <span style="color:#35b26b">Ossie</span> <span style="color:var(--gold)">Pickney</span></div>
+    <div class="coverwrap"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><div class="covercard"><img src="assets/pics/book-enter-me.jpg" alt="Book cover — ENTER ME, Mojiba Ase - Celestial Vault" /></div><svg class="sweep" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect x="1.5" y="1.5" width="97" height="97" rx="4" pathLength="100" vector-effect="non-scaling-stroke"/></svg></div>
+    <div class="loadworld">Mojiba's World</div>
+    <svg class="yinyang" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#fff6df"/><path d="M50 2a48 48 0 0 1 0 96a24 24 0 0 1 0-48a24 24 0 0 0 0-48" fill="#171208"/><circle cx="50" cy="26" r="7" fill="#171208"/><circle cx="50" cy="74" r="7" fill="#fff6df"/><circle cx="50" cy="50" r="48" fill="none" stroke="#e9b83a" stroke-width="2"/></svg>
+    <div class="loadbottom">
+      <div class="loadrow"><span class="loadword" id="loadWord">loading</span><div class="loadbar"><i></i></div></div>
+    </div>
+  </div>
 
   <!-- ============ SPLASH ============ -->
   <div class="splash" id="splash">
@@ -243,20 +364,22 @@ section.body{padding:18px 20px 4px}
       </div>
     </div>
     <div class="splashbody">
-      <p class="lede">Eleven floors. Twenty-two rooms. One woman's whole world — her identity, her music, her books, her healing, her father's shrine at the very top.</p>
-      <p class="kstime">Kingston, Jamaica — <span id="ksTime">…</span> · <span id="ksTemp">temperature loading…</span></p>
-      <div class="card">
+      <div class="headline"><div class="hl1">11:11</div><div class="hl2">11 floors · 22 rooms</div><div class="hl3">One woman's whole world — her identity, her music, her voice, her story, her sharing, her wellness, her numbers, her shop, her radio, her play, her shrine.</div></div>
+      <p class="smallbio">Mojiba Ase, <span style="color:var(--red-bright)">Count</span> <span style="color:#35b26b">Ossie</span> <span style="color:var(--gold)">Pickney</span> — daughter of the great drummer of Wareika Hill.</p>
+      <p class="centenary">2026 · 100 years of Count Ossie.</p>
+      <p class="kstime">Kingston, Jamaica — <span id="ksTime">…</span> <span id="ksTemp">temperature loading…</span></p>
+      <div class="card welcome-waiting" id="maggiCard">
         <div class="kick">Maggi, at reception</div>
-        <p>“Welcome in, welcome in. I'm Maggi — reception and counsel in this house. The lady of this building is <b>Mojiba Ase</b>, Count Ossie Pickney, daughter of the great drummer of Wareika Hill. Pandora will walk the tour with you — twenty-two stops, every room dressed. Pick your floor, and mind the doors: they sing.”</p>
+        <p>“Welcome in, welcome in. I'm Maggi — reception and counsel in this house. The lady of this building is <b>Mojiba Ase</b>.<br>Count Ossie Pickney, daughter of the great drummer of Wareika Hill. Pandora will walk the tour with you — twenty-two stops, every room dressed. Pick your floor, and mind the doors: they sing.”</p>
       </div>
       <div class="card">
         <div class="kick">Over the door</div>
-        <p class="bigquote">“I AM MY RELIGION. LOVE, RADIANCE, WISDOM, CONFIDENCE, FAMILY — ESPECIALLY THE CHILDREN — and NATURE'S SPIRIT.”</p>
+        <p class="bigquote" style="color:#ff8ac2">“I AM MY RELIGION. LOVE, RADIANCE, WISDOM, CONFIDENCE, FAMILY — ESPECIALLY THE CHILDREN — and NATURE'S SPIRIT.”</p>
         <p>— Her own words, from her about.me profile (© 2012).</p>
         <p class="bigquote">M·O·J·I·B·A — <span style="color:var(--gold-soft)">M</span>irrors <span style="color:var(--gold-soft)">O</span>f <span style="color:var(--gold-soft)">J</span>ah, <span style="color:var(--gold-soft)">I</span>nfinite <span style="color:var(--gold-soft)">B</span>eauty <span style="color:var(--gold-soft)">A</span>scends.</p>
       </div>
-      <button class="enterbtn" id="enterBtn">🎵 Tap to enter — hear the music box</button>
-      <p style="font-size:15.5px;color:#bfae7e">Tapping “enter” starts Luna's own music box — the same gentle sound that plays on her own website, and the only sound in this building now. It plays twice, then fades away and stops; the small Sound button in the top corner of the floor can silence it at any time. Her two earlier homes: the <a href="https://muse.ai/s/mojiba-ase-splash-xqxg6xwllpixr4y/ubNUaAYGEXlniB6wHRaAmTx6f5syQTfjXkxXWsG_Chc" target="_blank" rel="noopener">splash page</a> and the <a href="https://muse.ai/s/mojiba-ase-website-structure-ve6xwlxabxrioxv/izjc9fhwi4e8Rrcs27pEpjkLyMrKU9BEOj37DKA5MEY" target="_blank" rel="noopener">library mansion</a> (public links show older versions until Master Paul republishes). The <a href="#" id="sitesLink">Master Paul's 43 Sites library</a> is on the Lobby floor.</p>
+      <button class="enterbtn" id="enterBtn">Tap · Enter elevator</button>
+      <p style="font-size:15.5px;color:#bfae7e">Tapping “enter” starts Luna's own music box — the same gentle sound that plays on her own website, the background music of this building. It plays twice, then fades away and stops; a short, soft chime sounds once each time the lift arrives at a floor. The small Sound button in the top corner of the floor can silence both at any time. Her two earlier homes: the <a href="https://muse.ai/s/mojiba-ase-splash-xqxg6xwllpixr4y/ubNUaAYGEXlniB6wHRaAmTx6f5syQTfjXkxXWsG_Chc" target="_blank" rel="noopener">splash page</a> and the <a href="https://muse.ai/s/mojiba-ase-website-structure-ve6xwlxabxrioxv/izjc9fhwi4e8Rrcs27pEpjkLyMrKU9BEOj37DKA5MEY" target="_blank" rel="noopener">library mansion</a> (public links show older versions until Master Paul republishes). The <a href="#" id="sitesLink">Master Paul's 43 Sites library</a> is on the Lobby floor.</p>
     </div>
   </div>
 
@@ -343,7 +466,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 1 : IDENTITY ============ -->
       <article class="floor f-1" data-floor="1">
         <div class="numbanner"><div class="bignum">1</div><div>
-          <div class="kick">Floor 1 · New Beginnings — Identity</div><h2>Who She Is</h2>
+          <div class="kick"><span class="kline">Floor 1</span><span class="kline">New Beginnings</span><span class="kline">Identity</span></div><h2><span class="tline">Who She Is</span></h2>
           <p class="numtheme">The one who starts · her Attitude number is 1 — the Director</p></div></div>
         <section class="body">
           <figure class="photo">
@@ -393,7 +516,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 2 : MUSIC ============ -->
       <article class="floor f-2" data-floor="2">
         <div class="numbanner"><div class="bignum">2</div><div>
-          <div class="kick">Floor 2 · Pace, Heal, Collaborate — Music</div><h2>All Her Music</h2>
+          <div class="kick"><span class="kline">Floor 2</span><span class="kline">Pace, Heal, Collaborate</span><span class="kline">Music</span></div><h2><span class="tline">All Her Music</span></h2>
           <p class="numtheme">Partnership · two hearts, one rhythm — her Life Path 2, master 11 underneath</p></div></div>
         <section class="body">
           <figure class="photo">
@@ -438,7 +561,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 3 : WORD & VOICE ============ -->
       <article class="floor f-3" data-floor="3">
         <div class="numbanner"><div class="bignum">3</div><div>
-          <div class="kick">Floor 3 · Express, Communicate, Act</div><h2>Word &amp; Voice</h2>
+          <div class="kick"><span class="kline">Floor 3</span><span class="kline">Express, Communicate, Act</span></div><h2><span class="tline">Word &amp; Voice</span></h2>
           <p class="numtheme">The spoken word · the podcast chairs · three is the storyteller</p></div></div>
         <section class="body">
           <figure class="photo">
@@ -482,7 +605,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 4 : HER STORY & GALLERY ============ -->
       <article class="floor f-4" data-floor="4">
         <div class="numbanner"><div class="bignum">4</div><div>
-          <div class="kick">Floor 4 · Reconstruct, Plan, Secure</div><h2>Her Story &amp; The Gallery</h2>
+          <div class="kick"><span class="kline">Floor 4</span><span class="kline">Reconstruct, Plan, Secure</span></div><h2><span class="tline">Her Story &amp;</span><span class="tline">The Gallery</span></h2>
           <p class="numtheme">The foundation — her life, her books, her creative art</p></div></div>
         <div class="roomblock">
           <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 401 · West wing</div><h3>Her Story</h3></div><div class="doorpanel"></div></div>
@@ -554,7 +677,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 5 : SHARING SPIRITUAL — INTERACTIVE ============ -->
       <article class="floor f-5" data-floor="5">
         <div class="numbanner"><div class="bignum">5</div><div>
-          <div class="kick">Floor 5 · Change — Sharing Spiritual</div><h2>Scorpio &amp; Destiny</h2>
+          <div class="kick"><span class="kline">Floor 5</span><span class="kline">Change</span><span class="kline">Sharing Spiritual</span></div><h2><span class="tline">Scorpio &amp;</span><span class="tline">Destiny</span></h2>
           <p class="numtheme">Interactive — share, listen, take part. This floor is yours to touch.</p></div></div>
         <div class="roomblock">
           <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 501 · West wing</div><h3>The Scorpio Room</h3></div><div class="doorpanel"></div></div>
@@ -602,7 +725,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 6 : WELLNESS ============ -->
       <article class="floor f-6" data-floor="6">
         <div class="numbanner"><div class="bignum">6</div><div>
-          <div class="kick">Floor 6 · Health, Fix, Harmonize</div><h2>Wellness — Master Thyself</h2>
+          <div class="kick"><span class="kline">Floor 6</span><span class="kline">Health, Fix, Harmonize</span></div><h2><span class="tline">Wellness —</span><span class="tline">Master Thyself</span></h2>
           <p class="numtheme">Community · care · six looks after everybody</p></div></div>
         <div class="roomblock">
           <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 601 · West wing</div><h3>Self Love</h3></div><div class="doorpanel"></div></div>
@@ -643,7 +766,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 7 : NUMEROLOGY & GHANA ============ -->
       <article class="floor f-7" data-floor="7">
         <div class="numbanner"><div class="bignum">7</div><div>
-          <div class="kick">Floor 7 · Spiritual — Ask And Know</div><h2>Numerology &amp; Ghana</h2>
+          <div class="kick kick-one">Floor · Spiritual — Ask And Know</div><h2><span class="tline">Numerology</span><span class="tline">Ghana</span></h2>
           <p class="numtheme">The seeker's floor — her numbers, and the Akan roots she teaches</p></div></div>
         <div class="roomblock">
           <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 701 · West wing</div><h3>Numerology</h3></div><div class="doorpanel"></div></div>
@@ -692,7 +815,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 8 : THE SHOP — FINANCE ============ -->
       <article class="floor f-8" data-floor="8">
         <div class="numbanner"><div class="bignum">8</div><div>
-          <div class="kick">Floor 8 · Money, Empower, Manifest — Finance</div><h2>The Shop</h2>
+          <div class="kick"><span class="kline">Floor 8</span><span class="kline">Money, Empower, Manifest</span><span class="kline">Finance</span></div><h2><span class="tline">The Shop</span></h2>
           <p class="numtheme">Her Psyche 8 floor — the empowered mind, at work</p></div></div>
         <div class="roomblock">
           <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 801 · West wing</div><h3>Mojiba Teez Much &amp; Such — The Shop (Mockup)</h3></div><div class="doorpanel"></div></div>
@@ -746,7 +869,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 9 : RADIO & MOVIE THEATRE ============ -->
       <article class="floor f-9" data-floor="9">
         <div class="numbanner"><div class="bignum">9</div><div>
-          <div class="kick">Floor 9 · Service, Complete</div><h2>Radio &amp; The Movie Theatre</h2>
+          <div class="kick"><span class="kline">Floor 9</span><span class="kline">Service, Complete</span></div><h2><span class="tline">Radio &amp; The</span><span class="tline">Movie Theatre</span></h2>
           <p class="numtheme">Nine carries everything home — listen, then watch</p></div></div>
         <div class="roomblock">
           <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 901 · West wing</div><h3>Radio</h3></div><div class="doorpanel"></div></div>
@@ -784,7 +907,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 10 : ENTERTAINMENT & GAMES ============ -->
       <article class="floor f-10" data-floor="10">
         <div class="numbanner"><div class="bignum">10</div><div>
-          <div class="kick">Floor 10 · A New Cycle — Joy, Play</div><h2>Entertainment &amp; Games</h2>
+          <div class="kick"><span class="kline">Floor 10</span><span class="kline">A New Cycle</span><span class="kline">Joy, Play</span></div><h2><span class="tline">Entertainment</span><span class="tline">&amp; Games</span></h2>
           <p class="numtheme">Ten turns the wheel — music, drums, and play</p></div></div>
         <div class="roomblock">
           <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 1001 · West wing</div><h3>Entertainment — Music &amp; Drums</h3></div><div class="doorpanel"></div></div>
@@ -824,7 +947,7 @@ section.body{padding:18px 20px 4px}
       <!-- ============ 11 : SHRINE & JAMAICA ROOTS ============ -->
       <article class="floor f-11" data-floor="11">
         <div class="numbanner"><div class="bignum">11</div><div>
-          <div class="kick">Floor 11 · Master Number 11 — Illumination</div><h2>Her Roots &amp; Her Father's Shrine</h2>
+          <div class="kick"><span class="kline">Floor 11</span><span class="kline">Master Number 11</span><span class="kline">Illumination</span></div><h2><span class="tline">Her Roots &amp;</span><span class="tline">Her Father's</span><span class="tline">Shrine</span></h2>
           <p class="numtheme">The top floor — where the drum began, and where Jamaica stands behind it</p></div></div>
         <div class="roomblock">
           <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 1101 · West wing</div><h3>Roots — The Count Ossie Shrine</h3></div><div class="doorpanel"></div></div>
@@ -907,21 +1030,22 @@ section.body{padding:18px 20px 4px}
       </article>
 
     </div>
+    </div>
+    <!-- The doors and their sign live in the CAR, never in the scrolling
+         room: inside the room they sat at the top of the scroll and slid
+         shut off-screen whenever the page had glided down, so the lift
+         seemed to pass through floors without ever closing. In the car
+         they cover the shaft opening at every scroll position. -->
     <div class="doors" id="doors" aria-hidden="true">
       <div class="door left"><span class="stripe s1"></span><span class="stripe s2"></span><span class="stripe s3"></span></div>
       <div class="door right"><span class="stripe s1"></span><span class="stripe s2"></span><span class="stripe s3"></span></div>
     </div>
     <div class="doorsign" id="doorsign">· · ·</div>
-    </div>
   </div>
 
   <nav class="panel" aria-label="Elevator floor panel">
     <div class="label">— Pick your floor —</div>
     <div class="floors" id="floors"></div>
-    <div class="panelrow">
-      <button class="doorbtn" id="openBtn">◂ ▸ Open doors</button>
-      <button class="doorbtn" id="closeBtn">▸ ◂ Close doors</button>
-    </div>
     <div class="mocktag">MOJIBA ASÉ WORLD · ELEVEN FLOORS · CONCEPT MOCKUP · AMA</div>
   </nav>
 </div>
@@ -951,10 +1075,22 @@ section.body{padding:18px 20px 4px}
      One real file: assets/music-box.mp3. It starts only after the visitor's
      first tap (never before a tap), plays through twice, fades out over the
      last few seconds of the second play, then stops for good — no tap ever
-     restarts it after that. The Sound button in the bar silences it at any
-     time. While a room film is playing with its sound on, the box stays
+     restarts it after that. The small Sound toggle in the top corner
+     silences it at any time. While a room film is playing with its sound on, the box stays
      paused and resumes only after the film stops. */
   var musicBox=document.getElementById('musicBox');
+  /* ---------- ARRIVAL CHIME — a nice little one ----------
+     assets/arrival-chime.mp3: a soft two-note chime, 1.5 seconds, made for
+     this building (not the old elevator whoosh, which stays deleted).
+     It sounds ONCE when the lift arrives at a floor and the doors open —
+     never on taps, never in a loop — and only while sound is on. */
+  var doorChime=document.getElementById('doorChime');
+  if(doorChime) doorChime.volume=0.35;
+  function playChime(){
+    if(!doorChime || !soundOn) return;
+    try{ doorChime.currentTime=0; }catch(e){}
+    try{ var p=doorChime.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+  }
   var MUSIC_VOL=0.5, MUSIC_PLAYS=2, MUSIC_FADE_S=4.5;
   var musicCycles=0, musicFading=false, musicFadeInt=null, musicDone=false, filmHold=false;
   if(musicBox) musicBox.volume=MUSIC_VOL;
@@ -1075,16 +1211,82 @@ section.body{padding:18px 20px 4px}
     setTimeout(function(){ sign.classList.remove('show'); }, reduced?60:500);
   }
 
+  /* ---------- AUTO-SCROLL — hold, then ONE smooth glide down, then stay ----------
+     Master Paul's rule (Dec 6): on entry the page HOLDS still for about
+     five or six seconds, then glides down ONCE, smooth, a little faster
+     than before, all the way to the bottom — and STAYS there. No bouncing,
+     no sliding back up, no loop. Any touch / wheel / key from the visitor
+     pauses it; if the glide has not finished it resumes gently downward
+     after a few idle seconds, but it never scrolls up by itself, and once
+     the glide is done it never starts again on that floor. It runs on
+     entry on every phone — an earlier version quietly refused to run at
+     all when the phone's reduce-motion setting was on, which is why it
+     never moved on his. It never runs while the splash is up or while
+     the doors are travelling. */
+  var auto={raf:null,timer:null,pauseTimer:null,running:false,done:false};
+  function autoMax(){ return Math.max(0, room.scrollHeight-room.clientHeight); }
+  function autoStop(){
+    auto.running=false; room.classList.remove('auto-drifting');
+    if(auto.raf){ cancelAnimationFrame(auto.raf); auto.raf=null; }
+    if(auto.timer){ clearTimeout(auto.timer); auto.timer=null; }
+  }
+  function autoPause(){
+    autoStop();
+    if(auto.pauseTimer) clearTimeout(auto.pauseTimer);
+    auto.pauseTimer=setTimeout(function(){
+      if(!document.getElementById('splash').classList.contains('gone')) return;
+      if(travelling) return;
+      autoStart(true);
+    }, 5000);
+  }
+  function autoDriftTo(target, pxPerSec, done){
+    var last=null;
+    function frame(ts){
+      if(!auto.running) return;
+      if(last===null) last=ts;
+      var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+      var cur=room.scrollTop, dist=target-cur;
+      if(Math.abs(dist)<=1.5){ room.scrollTop=target; if(done) done(); return; }
+      var step=Math.sign(dist)*Math.min(Math.abs(dist), pxPerSec*dt);
+      room.scrollTop=cur+step;
+      auto.raf=requestAnimationFrame(frame);
+    }
+    auto.raf=requestAnimationFrame(frame);
+  }
+  function autoGlide(){
+    if(!auto.running) return;
+    var max=autoMax();
+    if(max<40 || room.scrollTop>=max-2){ auto.done=true; autoStop(); return; }
+    /* one smooth glide to the bottom, a little faster than the old drift
+       (which crept at 28–80 px/s) — then the page stays where it landed */
+    var speed=Math.max(60, Math.min(150, max/16));
+    autoDriftTo(max, speed, function(){
+      auto.done=true; autoStop();
+    });
+  }
+  function autoStart(quick){
+    autoStop();
+    if(auto.pauseTimer){ clearTimeout(auto.pauseTimer); auto.pauseTimer=null; }
+    if(auto.done) return;               /* this floor already had its one glide */
+    var max=autoMax(); if(max<40) return;
+    auto.running=true; room.classList.add('auto-drifting');
+    /* hold still a good five seconds on entry, then the glide begins by
+       itself (a shorter settle when it is only resuming after a touch) */
+    auto.timer=setTimeout(function(){ if(auto.running) autoGlide(); }, quick?1200:5500);
+  }
+  ['pointerdown','wheel','touchstart'].forEach(function(ev){
+    room.addEventListener(ev, function(){ if(auto.running) autoPause(); }, {passive:true});
+  });
+  document.addEventListener('keydown', function(){ if(auto.running) autoPause(); });
+
   /* ---------- TRAVEL ---------- */
   function setFloor(i){
     idx=i;
+    auto.done=false;   /* a new floor earns its own single glide */
     document.querySelectorAll('.floor').forEach(function(el){
       el.classList.toggle('active', el.dataset.floor===FLOORS[i].id);
     });
     btns.forEach(function(b,j){ b.classList.toggle('here', j===i); });
-    led.textContent=FLOORS[i].id;
-    indName.textContent=FLOORS[i].name;
-    indSub.textContent=FLOORS[i].sub;
     room.scrollTop=0;
     document.querySelectorAll('video').forEach(function(v){ try{ v.pause(); }catch(e){} });
   }
@@ -1095,28 +1297,21 @@ section.body{padding:18px 20px 4px}
       closeDoors(function(){ setTimeout(openDoors, 500); });
       return;
     }
+    autoStop();
     travelling=true;
     var goingUp=i>idx;
     sign.textContent=(goingUp?'▲ Going up':'▼ Going down')+' · · · '+FLOORS[i].name;
     sign.classList.add('show');
     closeDoors(function(){
-      arrUp.classList.toggle('on', goingUp); arrDn.classList.toggle('on', !goingUp);
       car.classList.add('travelling');
-      var step=idx, dir=goingUp?1:-1, steps=Math.abs(i-idx);
-      var tickMs=reduced?40:Math.max(110, Math.min(280, 900/steps));
-      var iv=setInterval(function(){
-        step+=dir; led.textContent=FLOORS[step].id;
-        if(step===i){ clearInterval(iv);
-          setTimeout(function(){
-            car.classList.remove('travelling');
-            arrUp.classList.remove('on'); arrDn.classList.remove('on');
-            setFloor(i);
-            sign.textContent=FLOORS[i].id+' · '+FLOORS[i].name;
-            setTimeout(openDoors, 260);
-            travelling=false;
-          }, 180);
-        }
-      }, tickMs);
+      var steps=Math.abs(i-idx);
+      var waitMs=reduced?80:Math.max(220, Math.min(650, steps*160));
+      setTimeout(function(){
+        car.classList.remove('travelling');
+        setFloor(i);
+        sign.textContent=FLOORS[i].id+' · '+FLOORS[i].name;
+        setTimeout(function(){ openDoors(); playChime(); travelling=false; autoStart(); }, 260);
+      }, waitMs);
     });
   }
 
@@ -1127,38 +1322,141 @@ section.body{padding:18px 20px 4px}
       if(i>=0) goTo(i);
     });
   });
-  document.getElementById('openBtn').addEventListener('click',function(){
-    if(travelling) return;
-    if(doors.classList.contains('closed')){ openDoors(); }
-    else { sign.textContent='Doors closing'; sign.classList.add('show'); closeDoors(function(){ setTimeout(openDoors, 350); }); }
-  });
-  document.getElementById('closeBtn').addEventListener('click',function(){
-    if(!travelling){ sign.textContent='Doors closing'; sign.classList.add('show'); closeDoors(function(){ setTimeout(openDoors,700); }); }
-  });
-
-  /* sound toggle — always visible; silences the music box at any time */
+  /* sound toggle — always visible; silences the music box AND the arrival
+     chime at any time. After the music box has played its two plays it
+     stays silent for good, but the toggle still turns the chime on/off. */
   var sb=document.getElementById('soundBtn');
   sb.addEventListener('click',function(){
-    if(musicDone) return;   /* both plays are through — the box stays silent for good */
     soundOn=!soundOn;
     sb.setAttribute('aria-pressed', soundOn?'true':'false');
     sb.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';
+    if(musicDone){
+      if(!soundOn && doorChime){ try{ doorChime.pause(); }catch(e){} }
+      return;   /* the box itself never restarts */
+    }
     if(soundOn){ startMusicBox(); }
-    else { stopMusicBox(); }
+    else { stopMusicBox(); if(doorChime){ try{ doorChime.pause(); }catch(e){} } }
   });
 
-  /* ---------- SPLASH : the “enter” tap starts the music box ---------- */
+  /* ---------- SPLASH AUTO-SCROLL : the world moves by itself, once ----------
+     Master Paul's rule (Dec 6), same as the floors: on entry the page
+     HOLDS still for about five or six seconds, then glides down ONCE,
+     smooth, a little faster than the old drift — and comes to rest at
+     Maggi's welcome, which is revealed as the scroll finishes: the
+     welcome comes AFTER the scroll. No bouncing, no sliding back up,
+     no loop. If the visitor touches or wheels first, they have taken
+     over: the scroll stops, the welcome is revealed where it sits, and
+     it never starts again. It runs on entry on every phone — the old
+     version silently refused to run at all when the phone's
+     reduce-motion setting was on. It stops for good once the visitor
+     enters the building. */
   var splash=document.getElementById('splash');
+  var sAuto={raf:null,timer:null,pauseTimer:null,running:false,done:false};
+  var maggiCard=document.getElementById('maggiCard');
+  function sRevealWelcome(){ if(maggiCard) maggiCard.classList.remove('welcome-waiting'); }
+  /* safety net: whatever happens, Maggi's welcome is never left hidden */
+  setTimeout(sRevealWelcome, 45000);
+  function sMax(){ return Math.max(0, splash.scrollHeight-splash.clientHeight); }
+  function sStop(){
+    sAuto.running=false;
+    if(sAuto.raf){ cancelAnimationFrame(sAuto.raf); sAuto.raf=null; }
+    if(sAuto.timer){ clearTimeout(sAuto.timer); sAuto.timer=null; }
+  }
+  function sPause(){
+    /* the visitor touched the page: the entry scroll hands over for good,
+       and the welcome is revealed so it is never left waiting unseen */
+    if(!sAuto.running) return;
+    sStop();
+    sAuto.done=true;
+    sRevealWelcome();
+  }
+  function sDriftTo(target, pxPerSec, done){
+    var last=null;
+    function frame(ts){
+      if(!sAuto.running) return;
+      if(last===null) last=ts;
+      var dt=Math.min(0.05,(ts-last)/1000); last=ts;
+      var cur=splash.scrollTop, dist=target-cur;
+      if(Math.abs(dist)<=1.5){ splash.scrollTop=target; if(done) done(); return; }
+      splash.scrollTop=cur+Math.sign(dist)*Math.min(Math.abs(dist), pxPerSec*dt);
+      sAuto.raf=requestAnimationFrame(frame);
+    }
+    sAuto.raf=requestAnimationFrame(frame);
+  }
+  function sTarget(){
+    /* rest with Maggi's welcome at the top of the view */
+    if(!maggiCard) return sMax();
+    var r=maggiCard.getBoundingClientRect(), sr=splash.getBoundingClientRect();
+    var t=splash.scrollTop+(r.top-sr.top)-14;
+    return Math.max(0, Math.min(sMax(), t));
+  }
+  function sFinish(){
+    sAuto.running=false; sAuto.done=true;
+    sRevealWelcome();   /* the scroll is done — now the welcome comes */
+  }
+  function sGlide(){
+    if(!sAuto.running) return;
+    var target=sTarget();
+    if(target<=splash.scrollTop+2){ sFinish(); return; }
+    /* one smooth glide down, a little faster than the old drift
+       (which crept at 28–80 px/s) — then the page stays where it landed */
+    var speed=Math.max(60, Math.min(150, sMax()/16));
+    sDriftTo(target, speed, sFinish);
+  }
+  function sStart(){
+    if(splash.classList.contains('gone')) return;
+    sStop();
+    if(sAuto.pauseTimer){ clearTimeout(sAuto.pauseTimer); sAuto.pauseTimer=null; }
+    if(sAuto.done) return;
+    if(sMax()<40){ sAuto.done=true; sRevealWelcome(); return; }
+    sAuto.running=true;
+    /* hold still a good five seconds on entry, then the glide begins by itself */
+    sAuto.timer=setTimeout(function(){ if(sAuto.running) sGlide(); }, 5500);
+  }
+  ['pointerdown','wheel','touchstart'].forEach(function(ev){
+    splash.addEventListener(ev, function(){ if(sAuto.running) sPause(); }, {passive:true});
+  });
+
+  /* ---------- LOADING PAGE : shows first, a little while, then the world opens ---------- */
+  var loader=document.getElementById('loader'), loaderGone=false;
+  /* the word at the bottom is just “loading” — once, plain, no repetition.
+     The bar beside it and the gold line sweeping around the cover both
+     take the same slow, full twelve seconds to complete. */
+  function dismissLoader(){
+    if(loaderGone || !loader) return; loaderGone=true;
+    loader.classList.add('done');
+    setTimeout(function(){
+      loader.classList.add('gone');
+      /* the world has opened: its auto-scroll starts by itself, no tap needed */
+      sStart();
+    }, reduced?80:650);
+  }
+  if(loader){
+    loader.addEventListener('click', dismissLoader);
+    /* the loading page stays for the whole slow sweep — twelve seconds,
+       inside the ten-to-fifteen he asked for — then fades into the world */
+    setTimeout(dismissLoader, reduced?700:12000);
+  }
+
+  /* ---------- SPLASH : the “enter” tap starts the music box ---------- */
   document.getElementById('enterBtn').addEventListener('click',function(){
     startMusicBox();      /* this tap is the gesture that unlocks phone audio */
+    sStop();
+    if(sAuto.pauseTimer){ clearTimeout(sAuto.pauseTimer); sAuto.pauseTimer=null; }
     splash.classList.add('gone');
     room.scrollTop=0;
+    /* pause a moment on entry, then the floor drifts by itself (autoStart waits, then drifts) */
+    setTimeout(autoStart, 350);
   });
   var sl=document.getElementById('sitesLink');
   if(sl) sl.addEventListener('click',function(e){
     e.preventDefault();
     startMusicBox();
+    sStop();
+    if(sAuto.pauseTimer){ clearTimeout(sAuto.pauseTimer); sAuto.pauseTimer=null; }
     splash.classList.add('gone');
+    autoStop();   /* the visitor asked for the library: land there and stay — no drift may pull them away */
+    if(auto.pauseTimer){ clearTimeout(auto.pauseTimer); auto.pauseTimer=null; }
     setTimeout(function(){
       var t=document.getElementById('sites43');
       if(t) t.scrollIntoView({behavior:reduced?'auto':'smooth'});
