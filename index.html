@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Mojiba Ase World — The Eleven-Floor Building</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Outfit:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --green:#177245; --green-deep:#0c3520;
+  --gold:#e9b83a; --gold-soft:#f5d67a; --red:#c1272d; --red-bright:#e0443a;
+  --paper:#fff6df; --ink:#171208;
+  --line:rgba(233,184,58,.35);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:#060503; color:var(--paper);
+  font-family:"Outfit",system-ui,sans-serif; overflow:hidden;
+  background-image:radial-gradient(900px 500px at 50% -10%, rgba(23,114,69,.35), transparent 60%), radial-gradient(700px 400px at 90% 110%, rgba(193,39,45,.22), transparent 60%);
+}
+button{min-height:48px; font-family:inherit; cursor:pointer}
+a{color:var(--gold-soft)}
+.stage{
+  height:100dvh; max-width:540px; margin:0 auto; position:relative;
+  display:flex; flex-direction:column;
+  background:linear-gradient(180deg,#14100a,#0d0a05 30%,#0d0a05);
+  box-shadow:0 0 0 1px rgba(233,184,58,.18), 0 0 80px rgba(0,0,0,.8);
+}
+@media(min-width:700px){ .stage{border-left:10px solid #241b0d;border-right:10px solid #241b0d} }
+
+/* ===== SPLASH ===== */
+.splash{
+  position:absolute; inset:0; z-index:60; overflow-y:auto; background:#070503;
+  display:flex; flex-direction:column;
+}
+.splash.gone{display:none}
+.banner{display:flex; height:16px; flex:0 0 auto}
+.banner i{flex:1}
+.banner .b1{background:#177245}.banner .b2{background:#e9b83a}.banner .b3{background:#c1272d}.banner .b4{background:#111}
+.splash .hero{position:relative; flex:0 0 auto}
+.splash .hero img{width:100%; height:52dvh; min-height:340px; object-fit:cover; object-position:top center; display:block}
+.splash .hero .shade{position:absolute; inset:0; background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%, rgba(5,10,5,.94))}
+.splash .hero .cap{position:absolute; left:20px; right:20px; bottom:16px}
+.splashbody{padding:20px 22px 30px}
+.enterbtn{
+  display:block; width:100%; padding:19px; margin:16px 0 6px;
+  background:var(--gold); color:#241a02; border:0; border-radius:16px;
+  font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:24px;
+  box-shadow:0 10px 30px rgba(0,0,0,.55);
+}
+.enterbtn:active{transform:scale(.98)}
+.kstime{font-family:"Bricolage Grotesque",sans-serif; font-size:19px; color:var(--gold-soft)}
+
+/* ===== SOUND — small floating toggle (the dark floor bar is gone;
+   the floor hero itself now sits at the very top) ===== */
+.soundbtn{
+  position:absolute; top:calc(10px + env(safe-area-inset-top, 0px)); right:12px; z-index:35;
+  background:rgba(10,5,0,.88); color:var(--gold-soft); border:1.5px solid rgba(233,184,58,.55); border-radius:999px;
+  padding:6px 13px; font-weight:700; font-size:14px; min-height:40px; white-space:nowrap;
+  box-shadow:0 4px 18px rgba(0,0,0,.55); backdrop-filter:blur(4px);
+}
+.soundbtn[aria-pressed="false"]{opacity:.6}
+
+/* ===== CAR ===== */
+.car{flex:1; position:relative; overflow:hidden; background:#000}
+.room{
+  position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain;
+  scrollbar-width:thin; scrollbar-color:var(--gold) transparent; padding-bottom:26px;
+}
+.doors{position:absolute; inset:0; z-index:20; pointer-events:none; display:flex}
+.door{
+  flex:1; position:relative; transition:transform .68s cubic-bezier(.7,0,.25,1);
+  background:repeating-linear-gradient(90deg, rgba(255,255,255,.025) 0 3px, transparent 3px 9px), linear-gradient(100deg,#123d24,#1d5c36 45%,#0e2f1b);
+  border-top:6px solid var(--gold);
+}
+.door.left{ transform:translateX(-102%); border-right:3px solid var(--gold); box-shadow:inset -18px 0 30px rgba(0,0,0,.5)}
+.door.right{ transform:translateX(102%); border-left:3px solid var(--gold); box-shadow:inset 18px 0 30px rgba(0,0,0,.5)}
+.doors.closed .door.left,.doors.closed .door.right{transform:translateX(0)}
+.door::after{content:""; position:absolute; top:16%; bottom:16%; width:54px; border:2px solid rgba(233,184,58,.5); border-radius:8px; background:repeating-linear-gradient(45deg, rgba(233,184,58,.10) 0 8px, transparent 8px 16px)}
+.door.left::after{right:16px}.door.right::after{left:16px}
+.door .stripe{position:absolute; left:0; right:0; height:12px}
+.door .stripe.s1{top:9%; background:var(--green)}
+.door .stripe.s2{top:calc(9% + 12px); background:var(--gold)}
+.door .stripe.s3{top:calc(9% + 24px); background:var(--red)}
+.doorsign{
+  position:absolute; top:44%; left:50%; transform:translate(-50%,-50%); z-index:21;
+  background:#0a0500; border:2px solid var(--gold); color:var(--gold); border-radius:12px;
+  font-family:"Bricolage Grotesque",sans-serif; font-weight:800; padding:10px 18px; font-size:22px;
+  opacity:0; transition:opacity .25s; text-align:center; white-space:nowrap; box-shadow:0 10px 40px rgba(0,0,0,.7);
+}
+.doorsign.show{opacity:1}
+.car.travelling .room{animation:shaft .9s ease-in-out}
+@keyframes shaft{0%{transform:translateY(0)}30%{transform:translateY(-7px)}65%{transform:translateY(6px)}100%{transform:translateY(0)}}
+
+/* ===== CONTENT ===== */
+.floor{display:none}
+.floor.active{display:block; animation:floorIn .5s ease both}
+@keyframes floorIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.hero{position:relative; margin:0}
+.hero img{width:100%; height:360px; object-fit:cover; object-position:top center; display:block}
+.hero.tall img{height:440px}
+.hero .shade{position:absolute; inset:0; background:linear-gradient(180deg,transparent 30%, rgba(5,20,11,.92))}
+.hero .cap{position:absolute; left:18px; right:18px; bottom:14px}
+figure.photo{margin:16px 0}
+figure.photo img{width:100%; border-radius:14px; display:block; border:1px solid rgba(233,184,58,.3)}
+figure.photo figcaption{font-size:15.5px; color:#d8c690; padding-top:7px; line-height:1.5}
+.kick{font-size:14px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--gold-soft)}
+h1,h2{font-family:"Bricolage Grotesque",sans-serif; line-height:1.02; margin:.25em 0 .35em}
+h1{font-size:clamp(44px,12vw,60px); font-weight:800}
+h2{font-size:clamp(36px,9.5vw,48px); font-weight:800}
+h3{font-family:"Bricolage Grotesque",sans-serif; font-size:25px; margin:1.1em 0 .35em}
+p{font-size:19px; line-height:1.6; color:#f3e9cd}
+.lede{font-size:22px}
+section.body{padding:18px 20px 4px}
+.hand{font-family:"Caveat",cursive; font-size:29px; color:var(--gold-soft); line-height:1.25}
+.pillrow{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0}
+.pill{border:1.5px solid var(--line); border-radius:999px; padding:8px 14px; font-size:16px; font-weight:600; background:rgba(0,0,0,.35)}
+.pill.g{background:var(--green); border-color:var(--green); color:#fff}
+.pill.r{background:var(--red); border-color:var(--red); color:#fff}
+.pill.y{background:var(--gold); border-color:var(--gold); color:#241a02}
+.card{background:linear-gradient(160deg, rgba(255,246,223,.09), rgba(255,246,223,.03)); border:1px solid rgba(233,184,58,.28); border-radius:var(--radius); padding:17px 18px; margin:12px 0}
+.card p{margin:.3em 0}
+.bigquote{font-family:"Bricolage Grotesque",sans-serif; font-size:27px; font-weight:600; line-height:1.32}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:11px; margin:12px 0}
+.tile{background:rgba(0,0,0,.38); border:1px solid rgba(233,184,58,.25); border-radius:14px; padding:14px}
+.tile .sym{font-size:34px; line-height:1}
+.tile b{display:block; margin:6px 0 3px; font-family:"Bricolage Grotesque",sans-serif; font-size:19px}
+.tile p{font-size:16.5px; margin:0; color:#e9dcb6}
+.book{display:flex; gap:13px; padding:14px 0; border-bottom:1px dashed rgba(233,184,58,.3)}
+.book:last-child{border-bottom:0}
+.spine{flex:0 0 48px; border-radius:6px 10px 10px 6px; display:flex; align-items:center; justify-content:center; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; color:#fff; font-size:21px; box-shadow:inset -6px 0 10px rgba(0,0,0,.35)}
+.book b{font-family:"Bricolage Grotesque",sans-serif; font-size:20px}
+.book p{margin:.15em 0; font-size:17px; color:#e9dcb6}
+.flag{display:inline-block; font-size:13.5px; font-weight:700; letter-spacing:.06em; border:1.5px dashed var(--gold); color:var(--gold-soft); border-radius:8px; padding:3px 9px; margin-top:6px}
+.shopitem .price{font-family:"Caveat",cursive; font-size:25px; color:var(--gold-soft)}
+.drumrow{display:flex; gap:10px; margin:14px 0}
+.drum{flex:1; text-align:center; background:rgba(0,0,0,.4); border:1px solid var(--line); border-radius:14px; padding:12px 6px}
+.drum .d{font-size:38px}
+.drum b{display:block; font-size:17px; margin-top:4px}
+.drum span{font-size:14.5px; color:#d8c690}
+.statrow{display:flex; gap:10px; margin:14px 0}
+.stat{flex:1; text-align:center; border-top:4px solid var(--gold); background:rgba(0,0,0,.35); border-radius:0 0 14px 14px; padding:12px 4px}
+.stat b{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:30px; color:var(--gold-soft)}
+.stat span{font-size:14.5px; color:#e9dcb6}
+.floorfoot{padding:16px 20px 6px; font-size:15.5px; color:#bfae7e}
+.floorfoot a{font-weight:600}
+.nextbtn{display:block; width:calc(100% - 40px); margin:16px 20px 4px; padding:16px; background:var(--gold); color:#241a02; border:0; border-radius:14px; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:20px; box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.nextbtn:active{transform:scale(.98)}
+.numbanner{display:flex; gap:16px; align-items:center; padding:22px 20px 2px}
+.bignum{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:88px; line-height:.9; color:var(--gold); text-shadow:0 0 26px rgba(233,184,58,.45); flex:0 0 auto}
+.numtheme{font-size:17.5px; color:#d8c690; margin:.1em 0 0}
+.roomblock{margin:18px 14px; border:1.5px solid rgba(233,184,58,.35); border-radius:16px; background:rgba(0,0,0,.30); overflow:hidden}
+.doorhead{display:flex; align-items:stretch; border-bottom:2px solid var(--gold); background:linear-gradient(180deg,#2a2110,#1a1409)}
+.doorpanel{flex:0 0 34px; position:relative; background:linear-gradient(100deg,#123d24,#1d5c36 50%,#0e2f1b)}
+.doorpanel::before{content:""; position:absolute; left:0; right:0; top:0; height:5px; background:var(--red)}
+.doorpanel::after{content:""; position:absolute; left:0; right:0; top:5px; height:5px; background:var(--gold)}
+.doorhead .dh-t{flex:1; padding:11px 14px 9px}
+.doorhead .dh-t .doortag{font-size:13px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--red-bright)}
+.doorhead .dh-t h3{margin:.1em 0 0; font-size:26px}
+.roomblock .roomcontent{padding:6px 18px 14px}
+.roomblock .roomcontent p:first-child{margin-top:.6em}
+.vidpanel{margin:16px 14px}
+.roomblock .vidpanel{margin:14px 0}
+.vidpanel .vlabel{font-size:13.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#c9b273; margin:0 4px 7px}
+.vidpanel .screen{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; min-height:170px; padding:20px 16px; text-align:center; text-decoration:none; background:radial-gradient(420px 200px at 50% 0%, rgba(23,114,69,.4), transparent 70%), #0a0500; border:2px solid #4a3a14; border-radius:14px; color:var(--paper)}
+.vidpanel .play{width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--red); color:#fff; font-size:27px; box-shadow:0 6px 22px rgba(0,0,0,.6); border:2px solid rgba(255,255,255,.25)}
+.vidpanel .vtitle{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:21px; line-height:1.2}
+.vidpanel .vsub{font-size:15.5px; color:#d8c690}
+.vidpanel.reserved .screen{border-style:dashed; background:#0d0a05}
+.vidpanel.reserved .play{background:#3a2c08; color:var(--gold-soft); border-color:#4a3a14}
+.vidpanel video{width:100%; border-radius:14px; border:2px solid #4a3a14; display:block; background:#000}
+.vidpanel .vcap{font-size:15.5px; color:#d8c690; padding:7px 4px 0; line-height:1.45}
+.f-lobby{background:linear-gradient(180deg,#0e2f1b,#081a0f 70%)}
+.f-1{background:linear-gradient(180deg,#3d2c07,#1d1503 70%)}
+.f-2{background:linear-gradient(180deg,#2a1408,#160b04 70%)}
+.f-3{background:linear-gradient(180deg,#33121a,#1c0a10 70%)}
+.f-4{background:linear-gradient(180deg,#123d24,#0a2113 70%)}
+.f-5{background:linear-gradient(180deg,#2b0606,#160303 70%)}
+.f-6{background:linear-gradient(180deg,#0f3020,#081b10 70%)}
+.f-7{background:linear-gradient(180deg,#14351f,#0a1d11 70%)}
+.f-8{background:linear-gradient(180deg,#3a2c07,#1e1603 70%)}
+.f-9{background:linear-gradient(180deg,#0d2b3d,#071620 70%)}
+.f-10{background:linear-gradient(180deg,#3a0d0d,#1e0707 70%)}
+.f-11{background:linear-gradient(180deg,#241048,#120826 70%)}
+/* pick-your-floor directory */
+.pickgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0}
+.pickbtn{background:#0a0500; border:2px solid #4a3a14; color:var(--paper); border-radius:14px; padding:12px 12px 10px; text-align:left; min-height:74px}
+.pickbtn b{display:block; font-family:"Bricolage Grotesque",sans-serif; font-size:21px; color:var(--gold-soft)}
+.pickbtn span{font-size:14.5px; color:#d8c690; line-height:1.3; display:block}
+.pickbtn:active{transform:scale(.97)}
+/* interactive candles / vulture */
+.candles{display:flex; gap:12px; margin:16px 0}
+.candle{flex:1; background:rgba(0,0,0,.45); border:1.5px solid var(--line); border-radius:14px; padding:16px 8px; text-align:center; color:var(--paper)}
+.candle .flame{font-size:40px; filter:grayscale(1) brightness(.6); transition:.3s}
+.candle.lit .flame{filter:none; text-shadow:0 0 22px rgba(233,184,58,.9)}
+.candle .fact{font-size:15.5px; color:#e9dcb6; min-height:44px; display:block; margin-top:6px}
+.sharebtn{display:block; width:100%; padding:15px; margin:12px 0; background:var(--red); color:#fff; border:0; border-radius:14px; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:20px}
+.bigact{display:block; width:100%; padding:18px; margin:14px 0; background:#0a0500; border:2px solid var(--gold); color:var(--gold-soft); border-radius:16px; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:24px}
+.bigact .fact{display:block; font-family:"Outfit",sans-serif; font-weight:500; font-size:17px; color:#f3e9cd; margin-top:8px; line-height:1.5}
+.sitelist{list-style:none; margin:10px 0; padding:0}
+.sitelist li{padding:9px 0; border-bottom:1px dashed rgba(233,184,58,.25); font-size:17px}
+.sitelist li:last-child{border-bottom:0}
+/* ===== PANEL ===== */
+.panel{flex:0 0 auto; z-index:30; background:linear-gradient(180deg,#241b0d,#14100a); border-top:2px solid var(--gold); padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.panel .label{font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:#c9b273; text-align:center; margin-bottom:8px; font-weight:700}
+.floors{display:grid; grid-template-columns:repeat(6,1fr); gap:7px}
+.fbtn{background:#0a0500; border:2px solid #4a3a14; color:var(--paper); border-radius:12px; padding:6px 2px 5px; min-height:58px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; transition:.15s}
+.fbtn .n{font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:21px; line-height:1; color:var(--gold-soft)}
+.fbtn .t{font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; color:#cbbd8d; text-align:center; line-height:1.15}
+.fbtn:active{transform:scale(.95)}
+.fbtn.here{border-color:var(--gold); background:#3a2c08; box-shadow:0 0 0 2px rgba(233,184,58,.35), 0 0 18px rgba(233,184,58,.35)}
+.fbtn.here .n{color:var(--gold)}
+.panelrow{display:flex; gap:8px; margin-top:8px}
+.doorbtn{flex:1; background:#0a0500; border:1.5px solid #4a3a14; color:var(--gold-soft); border-radius:10px; font-weight:700; font-size:15.5px; min-height:44px}
+.mocktag{text-align:center; font-size:12px; color:#8f7f52; padding-top:7px}
+@media (prefers-reduced-motion: reduce){ .door{transition-duration:.15s} .car.travelling .room{animation:none} .floor.active{animation:none} }
+</style>
+</head>
+<body>
+<!-- The world's one sound: Luna's own music box — the same file that plays
+     on her own website. It starts only after the visitor's first tap, plays
+     twice, fades out near the end of the second play, then stops for good. -->
+<audio id="musicBox" src="assets/music-box.mp3" preload="auto"></audio>
+
+<div class="stage" id="stage">
+
+  <!-- ============ SPLASH ============ -->
+  <div class="splash" id="splash">
+    <div class="banner" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+    <div class="hero">
+      <img src="assets/pics/mango.jpg" alt="Mojiba Ase in a magenta dress standing before a mango tree in Jamaica — photographed by her daughter Destinee Condison" />
+      <div class="shade"></div>
+      <div class="cap">
+        <div class="kick">Welcome to the building</div>
+        <h1>Mojiba<br>Asé World</h1>
+      </div>
+    </div>
+    <div class="splashbody">
+      <p class="lede">Eleven floors. Twenty-two rooms. One woman's whole world — her identity, her music, her books, her healing, her father's shrine at the very top.</p>
+      <p class="kstime">Kingston, Jamaica — <span id="ksTime">…</span> · <span id="ksTemp">temperature loading…</span></p>
+      <div class="card">
+        <div class="kick">Maggi, at reception</div>
+        <p>“Welcome in, welcome in. I'm Maggi — reception and counsel in this house. The lady of this building is <b>Mojiba Ase</b>, Count Ossie Pickney, daughter of the great drummer of Wareika Hill. Pandora will walk the tour with you — twenty-two stops, every room dressed. Pick your floor, and mind the doors: they sing.”</p>
+      </div>
+      <div class="card">
+        <div class="kick">Over the door</div>
+        <p class="bigquote">“I AM MY RELIGION. LOVE, RADIANCE, WISDOM, CONFIDENCE, FAMILY — ESPECIALLY THE CHILDREN — and NATURE'S SPIRIT.”</p>
+        <p>— Her own words, from her about.me profile (© 2012).</p>
+        <p class="bigquote">M·O·J·I·B·A — <span style="color:var(--gold-soft)">M</span>irrors <span style="color:var(--gold-soft)">O</span>f <span style="color:var(--gold-soft)">J</span>ah, <span style="color:var(--gold-soft)">I</span>nfinite <span style="color:var(--gold-soft)">B</span>eauty <span style="color:var(--gold-soft)">A</span>scends.</p>
+      </div>
+      <button class="enterbtn" id="enterBtn">🎵 Tap to enter — hear the music box</button>
+      <p style="font-size:15.5px;color:#bfae7e">Tapping “enter” starts Luna's own music box — the same gentle sound that plays on her own website, and the only sound in this building now. It plays twice, then fades away and stops; the small Sound button in the top corner of the floor can silence it at any time. Her two earlier homes: the <a href="https://muse.ai/s/mojiba-ase-splash-xqxg6xwllpixr4y/ubNUaAYGEXlniB6wHRaAmTx6f5syQTfjXkxXWsG_Chc" target="_blank" rel="noopener">splash page</a> and the <a href="https://muse.ai/s/mojiba-ase-website-structure-ve6xwlxabxrioxv/izjc9fhwi4e8Rrcs27pEpjkLyMrKU9BEOj37DKA5MEY" target="_blank" rel="noopener">library mansion</a> (public links show older versions until Master Paul republishes). The <a href="#" id="sitesLink">Master Paul's 43 Sites library</a> is on the Lobby floor.</p>
+    </div>
+  </div>
+
+  <button class="soundbtn" id="soundBtn" aria-pressed="true" title="Turn the music box sound on or off">🔊 Sound on</button>
+
+  <div class="car" id="car">
+    <div class="room" id="room"><div class="room-inner" id="roomInner">
+
+      <!-- ============ L : LOBBY — PICK YOUR FLOOR FIRST ============ -->
+      <article class="floor f-lobby active" data-floor="L">
+        <div class="hero tall">
+          <img src="assets/pics/mango.jpg" alt="Mojiba Ase in a magenta dress before a mango tree — the hero portrait of this building" />
+          <div class="shade"></div>
+          <div class="cap">
+            <div class="kick">The Lobby · Ground floor</div>
+            <h1>Pick your floor</h1>
+          </div>
+        </div>
+        <section class="body">
+          <p class="lede">This is not a website. It's a <b>building</b> — eleven floors in numerology order, two rooms on every floor, and every floor carries the meaning of its number. Where to first?</p>
+          <div class="pickgrid" id="pickGrid"></div>
+          <div class="card">
+            <div class="kick">Pandora, your tour guide</div>
+            <p>“I'm Pandora — concierge of this house. My tour has <b>22 stops</b>, one for every room: 101 The Lobby · 102 Welcome &amp; Tour · 201 Genesis · 202 Guest Rooms · 301 Word &amp; Voice · 302 Podcast · 401 Her Story · 402 Gallery · 501 Scorpio · 502 Mayan Destiny · 601 Self Love · 602 Wellness · 701 Numerology · 702 Ghana &amp; Pan-Africa · 801 The Shop · 802 Connect · 901 Radio · 902 Movie Theatre · 1001 Entertainment · 1002 Games · 1101 The Shrine · 1102 Jamaica Roots. Ride floor by floor, or start the tour and I'll bring you home at the end.”</p>
+            <button class="nextbtn" data-goto="1" style="width:100%;margin:10px 0 0">▶ Begin Pandora's 22-stop tour — Floor 1</button>
+          </div>
+          <figure class="photo">
+            <img src="assets/pics/signe.jpg" alt="Mojiba Ase smiling outdoors beside Signe, May 2026" />
+            <figcaption>Mojiba, out in the world, May 2026 — smiling beside Signe.</figcaption>
+          </figure>
+          <div class="card" id="sites43">
+            <div class="kick">The library · Master Paul's 43 Sites</div>
+            <p>Built by Mobi (Dot), Master Paul's ChatGPT builder, from his voice on Dec 2 — 43 sites, 41 with live links. Two have no live link yet: <b>AMA · Suite D138 — Jamaica</b> and <b>LaQuilla Estate — Cinematic Tour</b>. There are no Shelby sites in that account.</p>
+            <ul class="sitelist">
+              <li><a href="https://ama-seeker-registration.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA · Seeker registration</a></li>
+              <li><a href="https://ama-pandora-welcome.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA · Pandora's Welcome</a></li>
+              <li><a href="https://ama-home-console.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA Home · Welcome home</a></li>
+              <li><a href="https://ama-cobalt-destiny-rooms.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA — The Destiny Rooms</a></li>
+              <li><a href="https://ama-elysium-d138.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA Elysium · Suite D138</a></li>
+              <li>AMA · Suite D138 — Jamaica <span class="flag">No live link yet</span></li>
+              <li><a href="https://ama-who-am-i-challenge.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA · Who Am I? Challenge</a></li>
+              <li><a href="https://ama-movierate-film-journal.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA MovieRate (film journal)</a></li>
+              <li><a href="https://ama-movierate.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA MovieRate</a></li>
+              <li><a href="https://roam-meeting-mockup.askmorpheus.chatgpt.site" target="_blank" rel="noopener">Pangaea · Ask Morpheus Alliance</a></li>
+              <li><a href="https://amaloveu-connection.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMALOVEU · Find Your Kind of Love</a></li>
+              <li><a href="https://ama-morpho-card.askmorpheus.chatgpt.site" target="_blank" rel="noopener">Morpho Card · AMA</a></li>
+              <li><a href="https://amaloveu-connect.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMALOVEU — Connection starts with you</a></li>
+              <li><a href="https://amalab-creative-studio.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMALAB — Ideas into experiences</a></li>
+              <li><a href="https://amalabs-sample-studio.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMALABS — Made for your next big idea</a></li>
+              <li><a href="https://ama-genesis-private.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA · Your Personal Realm</a></li>
+              <li><a href="https://ama-seekers-shop.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA — The Seeker's Shop</a></li>
+              <li><a href="https://amaloveu-restored.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMALOVEU RESERVATION</a></li>
+              <li><a href="https://amaloveu-cinematic-welcome.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMALOVEU · Cinematic Welcome</a></li>
+              <li><a href="https://ama-muse-blue-ama-site.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA muse-outofCountry</a></li>
+              <li><a href="https://ama-muse-promo-mockup.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA — Muse Promo</a></li>
+              <li><a href="https://ama-ask-morpheus-airways.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA · Ask Morpheus Airways</a></li>
+              <li><a href="https://ama-numerology-reader.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA · Numerology &amp; Ask Morpheus</a></li>
+              <li><a href="https://coinpoker-design-mockup.askmorpheus.chatgpt.site" target="_blank" rel="noopener">CoinPoker · Design Mockup</a></li>
+              <li><a href="https://ama-ana-awake-health.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA Health Is Wealth · Ana Awake Land</a></li>
+              <li><a href="https://ama-website-services.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA · Website Design &amp; Rescue</a></li>
+              <li><a href="https://ama-pangaea.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA Pangaea · Ask Morpheus Alliance</a></li>
+              <li><a href="https://deana-house-fitness-tour.askmorpheus.chatgpt.site" target="_blank" rel="noopener">Deana's House &amp; Fitness — Cinematic Tour</a></li>
+              <li><a href="https://ama-we-connect.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA — We Fly to Connect</a></li>
+              <li>LaQuilla Estate — Cinematic Tour <span class="flag">No live link yet</span></li>
+              <li><a href="https://aoyaanew-product-mockup.askmorpheus.chatgpt.site" target="_blank" rel="noopener">Aoyaanew Product Mockup</a></li>
+              <li><a href="https://ama-virtual-staging.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA Virtual Staging</a></li>
+              <li><a href="https://ama-personal-keys.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA — Know Thyself</a></li>
+              <li><a href="https://ama-labs-elevator.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA LABS</a></li>
+              <li><a href="https://la-quilla-estate-mockup.askmorpheus.chatgpt.site" target="_blank" rel="noopener">La Quilla Estate — Exact Mockup</a></li>
+              <li><a href="https://closet-bundle-remix.askmorpheus.chatgpt.site" target="_blank" rel="noopener">Closet Bundle — Editable Remix</a></li>
+              <li><a href="https://ama-seeker-alliance.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA — Ask Morpheus Alliance</a></li>
+              <li><a href="https://ama-health-is-wealth.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA — Health Is Wealth Restaurant</a></li>
+              <li><a href="https://contax360-pandora-lee.askmorpheus.chatgpt.site" target="_blank" rel="noopener">Contax360 · Pandora Lee Experience</a></li>
+              <li><a href="https://ama-web-studio.askmorpheus.chatgpt.site" target="_blank" rel="noopener">AMA Website Studio — Under Jarvis</a></li>
+              <li><a href="https://jjb-stylish-anniversary.askmorpheus.chatgpt.site" target="_blank" rel="noopener">JJB Stylish · Five Years of Style</a></li>
+              <li><a href="https://built-by-d-hamilton.askmorpheus.chatgpt.site" target="_blank" rel="noopener">Precision Physique — Built by D</a></li>
+              <li><a href="https://jjb-stylish-redesign.askmorpheus.chatgpt.site" target="_blank" rel="noopener">JJB Stylish Redesign</a></li>
+            </ul>
+          </div>
+        </section>
+        <p class="floorfoot">Concept mockup, the AMA way: map the person first, then build the world. Her real home on the web is <a href="https://mojibaasethemogul.com/" target="_blank" rel="noopener">mojibaasethemogul.com</a>. Hero photo by Destinee Condison (Atmos, Jul 18, 2022).</p>
+      </article>
+
+      <!-- ============ 1 : IDENTITY ============ -->
+      <article class="floor f-1" data-floor="1">
+        <div class="numbanner"><div class="bignum">1</div><div>
+          <div class="kick">Floor 1 · New Beginnings — Identity</div><h2>Who She Is</h2>
+          <p class="numtheme">The one who starts · her Attitude number is 1 — the Director</p></div></div>
+        <section class="body">
+          <figure class="photo">
+            <img src="assets/pics/signe.jpg" alt="Mojiba Ase smiling outdoors beside Signe, May 2026" />
+            <figcaption>Mojiba in the world, May 2026.</figcaption>
+          </figure>
+        </section>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 101 · West wing</div><h3>The Lobby — Her Identity</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <p>All of who she is, at the front door. Her names: <b>Mojiba Ase</b> (also Mojiba Asé) · <b>Count Ossie Pickney</b> — in Jamaican talk a <i>pickney</i> is a child: she is Count Ossie's daughter · <b>Moji</b> · <b>Mojiba Ashanti</b> · <b>Moji'ba</b> · <b>Countess Mojiba Ase</b> · <b>Mojiba Williams</b> (per a Denise Isis Miller Instagram post, Mar 10, 2026). On her one published book she appears as <b>Mojiba Romanetti</b> — an author name corroborated by Amazon only. <span class="flag">Romanetti — to be confirmed with her before printing as her name</span></p>
+            <p>Born in the <b>fall of '72</b>. <b>Scorpio.</b> Her numbers are the blueprint of this whole building:</p>
+            <div class="statrow">
+              <div class="stat"><b>11/2</b><span>Life Path — master 11 over 2</span></div>
+              <div class="stat"><b>1</b><span>Attitude — the Director</span></div>
+              <div class="stat"><b>8</b><span>Psyche — Empowered Mind of Managers · House 8 too</span></div>
+            </div>
+            <p>Akan day-name <b>Afua</b> — Friday-born. Water Rat in the TAO. She loves <b>red and black</b>. She loves <b>African art, Ghanaian languages, Akan day-names</b> — and <b>Anansi</b>, the Akan trickster-spider, is hers.</p>
+            <div class="card"><div class="kick">Her verified words</div>
+              <p class="bigquote">“I live to KREATE and I KREATE to live.”</p>
+              <p>“THINK &amp; LET IT BE DONE UNTO THEE; FEEHEAL AND ALL SHALL MANIFEST UNTO THEE.” — and the acrostic over the door: <b>M.O.J.I.B.A — Mirrors Of Jah Infinite Beauty Ascends.</b></p>
+            </div>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 101</p><a class="screen" href="https://www.youtube.com/watch?v=O3BvnSCDUz0" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Kingston, Through Her Window</span><span class="vsub">YouTube · the city her father drummed into history</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 101</p><a class="screen" href="https://www.youtube.com/watch?v=buC4JxFn_kk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“Mojiba Ase — I AM” (2017)</span><span class="vsub">YouTube · Reggae With The Stars — her in her own voice</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 101</p><a class="screen" href="https://www.youtube.com/watch?v=Cvk92thImwQ" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Kingston Streets</span><span class="vsub">YouTube · the ground this building stands on</span></a></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 102 · East wing</div><h3>Welcome &amp; Tour — and Her House</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/jablogz.jpg" alt="Mojiba Ase smiling with eyes closed, smelling a blue flower, in purple tones" />
+              <figcaption>Mojiba, eyes closed, smelling a blue flower. (Words printed on the picture itself are the picture's own — shown, not quoted.)</figcaption>
+            </figure>
+            <p><b>Her Phoenix Story, the opening:</b> she is Count Ossie's daughter — and a woman who rose. Death, depression and a painful divorce came for her, and she rose from it all. That rising is the engine of everything in this building. (Good Gas Mondays, Ep. 44, with Krystal Tomlinson, Aug 2, 2021 — hear it in Room 302.)</p>
+            <p>Her roles, as the record names them: dub poet and spoken-word artist · author · numerologist · write-and-heal therapist · event planner · host · actress · make-up artist · designer · model · cultural tour guide · spiritual motivator · mental-health educator, advocate, speaker and healer · <b>Ambassador for Peace</b>. (Reggae Uprising, Dec 15, 2021.)</p>
+            <p><b>Her House</b> — because this world starts at home: her bedroom, living room, kitchen and crystal corner, decked out so she can take ideas from her own rooms. The windows look out on Kingston:</p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 102 — the window</p><a class="screen" href="https://www.youtube.com/watch?v=zL117xuCJMI" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Kingston From The Window</span><span class="vsub">YouTube · daylight over the city</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 102</p><a class="screen" href="https://www.youtube.com/watch?v=8PKQMcrEodk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“One Perfect Love” — Mojiba Ase</span><span class="vsub">YouTube · her voice, welcoming you in</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 102</p><a class="screen" href="https://www.youtube.com/watch?v=cHde6Ijdrwg" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Kingston After Dark</span><span class="vsub">YouTube · for when it's dark outside the window</span></a></div>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="2">▲ Her music — Floor 2</button>
+        <p class="floorfoot">Sources: about.me/MOJIBA (2012) · Reggae Uprising “Rastafari Legacy”, Dec 15, 2021 · Good Gas Mondays Ep. 44, Aug 2, 2021 · Atmos, Jul 18, 2022.</p>
+      </article>
+
+      <!-- ============ 2 : MUSIC ============ -->
+      <article class="floor f-2" data-floor="2">
+        <div class="numbanner"><div class="bignum">2</div><div>
+          <div class="kick">Floor 2 · Pace, Heal, Collaborate — Music</div><h2>All Her Music</h2>
+          <p class="numtheme">Partnership · two hearts, one rhythm — her Life Path 2, master 11 underneath</p></div></div>
+        <section class="body">
+          <figure class="photo">
+            <img src="assets/pics/jablogz.jpg" alt="Mojiba Ase smiling, eyes closed, smelling a blue flower" />
+            <figcaption>The singer at rest — flower first, then the song.</figcaption>
+          </figure>
+          <p class="lede">Her father's riddims, her voice over them. This floor holds the whole catalogue — album, EP, singles — and her daughter Genesis, who sings beside her.</p>
+        </section>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 201 · West wing</div><h3>Genesis — Her Daughter's Room</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <p>For her daughter <b>Genesis</b>: music to sing, things that keep her busy, a room that feels like home. What the record verifies: <b>“Rastafari Know”</b> — Mojiba Ase &amp; Cashima Steele feat. Genesis — track 8 on the <i>11:11</i> album, its single cover released Mar 21, 2026. Grandfather's music, mother's words, daughter's voice: three generations in one song.</p>
+            <p><span class="flag">House record — Master Paul's word, Dec 5: Genesis sings and drums beside her mother. No web source confirms it yet, and Genesis's own music was not found — the room presents the song, not a biography.</span></p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 201</p><a class="screen" href="https://www.youtube.com/watch?v=ved3z-j5Xv8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">11:11 — Reflekshon Of Count Ossie · Full Album</span><span class="vsub">YouTube · nine-track stream — Bongo Man to Fear Murderer</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 201</p><video controls preload="metadata" playsinline src="assets/gift-film.mp4"></video><p class="vcap">🎬 A gift film for Mojiba — made for her in the AMA studio. Press play.</p></div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 3 · Room 201</p><div class="screen"><span class="play">▣</span><span class="vtitle">Genesis, Singing</span><span class="vsub">Panel waiting — a film of Genesis's own music, when she shares one</span></div></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 202 · East wing</div><h3>Guest Rooms — The Music Catalogue</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/lane.jpg" alt="Lane in a pink cherry-blossom kimono standing beside a big drum" />
+              <figcaption>Lane, in her pink cherry-blossom kimono, beside the big drum — the guest of honour in the guest rooms.</figcaption>
+            </figure>
+            <h3>The Album — <i>11:11 Reflekshon Of Count Ossie</i></h3>
+            <p>Her debut: her voice over her father's riddims — her tribute to him in sound. Twelve tracks: <i>Give Thanks · Rockfort · What We Are Taught · I Am · Rubba Dub Love · One Perfect Love · Fear Murderer · Rastafari Know · Cyaan Work · Prayer · Let It Out · Life</i>. Producer Kris Kemist; executive producer Selecta Ras Nik; music by Count Ossie (tracks 2, 3, 4, 7, 10, 11) and Kris Kemist; backing vocals Amelia Harmony (track 5); trumpet Tribuman (track 8). <span class="flag">Year not settled: house records say 2017; Discogs lists 2018 (CDr, gatefold digipack, UK, Reality Shock Records) — both shown, neither settled.</span> It was listed at 16.99 EUR in the IRIE Records Jan 2018 catalogue — a catalogue listing, not a shop price.</p>
+            <h3>The EP — <i>Black Rasta Woman</i> (partly verified)</h3>
+            <p>Online Radio Box lists “Black Rasta Woman – EP, 2017”: <i>Black Rasta Woman</i> (03:34) · <i>Love Divine</i> (03:58) · <i>Divine Dub</i> (04:01) · <i>Sweet Dub</i> (03:45). A Pandora artist page exists; no Discogs entry. “Let It Out” is not on the EP — it's track 11 on the album. <span class="flag">Gap: no video found for the EP</span></p>
+            <h3>The Singles</h3>
+            <p><b>Rubba Dub Love</b> (single cover Mar 21, 2026) · <b>Rastafari Know</b> (single cover Mar 21, 2026) · <b>The Inner Light</b> (OPL Music, Inner Light Riddim track 3) · <b>Echoes in the Code</b> (OPL Music, reported Mar 6, 2026 — only the Instagram cover seen, partly verified) · <b>Tell I The Difference Between The Christian And The Rasta</b> — a spoken art dub piece (Threads, Nov 26, 2026) · <b>I AM</b> (2017) · <b>One Perfect Love</b>. “Rasta Woman Dub” — no listing found anywhere. <span class="flag">Unverified — not listed as a release</span></p>
+            <p><span class="flag">Master Paul remembers her in videos for Tarrus Riley, Richie Spice, I Wayne, Stevie Face and Nature — no video, title or credit found yet. Listed here as his word only, awaiting a source.</span></p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 202</p><a class="screen" href="https://www.youtube.com/watch?v=ved3z-j5Xv8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">11:11 — The Full Album Stream</span><span class="vsub">YouTube · nine tracks — her songs and her father's riddims</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 202</p><a class="screen" href="https://www.youtube.com/watch?v=buC4JxFn_kk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“I AM” — Mojiba Ase</span><span class="vsub">YouTube · track 4, standing alone</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 202</p><a class="screen" href="https://www.youtube.com/watch?v=8PKQMcrEodk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“One Perfect Love” — Mojiba Ase</span><span class="vsub">YouTube · track 6</span></a></div>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="3">▲ Word &amp; voice — Floor 3</button>
+        <p class="floorfoot">Sources: Discogs, <i>11:11 Reflekshon Of Count Ossie</i> · Online Radio Box (EP listing) · Instagram single covers, Mar 21, 2026 · Spotify, Inner Light Riddim.</p>
+      </article>
+
+      <!-- ============ 3 : WORD & VOICE ============ -->
+      <article class="floor f-3" data-floor="3">
+        <div class="numbanner"><div class="bignum">3</div><div>
+          <div class="kick">Floor 3 · Express, Communicate, Act</div><h2>Word &amp; Voice</h2>
+          <p class="numtheme">The spoken word · the podcast chairs · three is the storyteller</p></div></div>
+        <section class="body">
+          <figure class="photo">
+            <img src="assets/pics/jablogz.jpg" alt="Mojiba Ase smiling with eyes closed, smelling a blue flower" />
+            <figcaption>The poet — book open, flower near, laughter ready.</figcaption>
+          </figure>
+          <p class="lede">Her father spoke through drums. She speaks through drums <i>and</i> words.</p>
+        </section>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 301 · West wing</div><h3>Word &amp; Voice — Dub Poetry</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <p>Dub poetry is her first language after the drum. Her six book titles live on Floor 4 with her story — the shelf is listed here too, briefly: <i>Peace Over Anger · Akette Fundeh Love — Count Ossie &amp; Mojiba · Yoniverse Journey · Epiphany — Abuse Theory: Memoirs of Moji · Self Magic · Amowode</i>. Only <i>Self Magic</i> is verified in print — see Floor 4 for the one real buy link in this building.</p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 301</p><a class="screen" href="https://www.youtube.com/watch?v=buC4JxFn_kk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“Mojiba Ase — I AM”</span><span class="vsub">YouTube · spoken art, 2017</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 301</p><a class="screen" href="https://www.youtube.com/watch?v=8PKQMcrEodk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“One Perfect Love”</span><span class="vsub">YouTube · the poem as song</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 301</p><a class="screen" href="https://www.youtube.com/watch?v=ved3z-j5Xv8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">11:11 — Full Album</span><span class="vsub">YouTube · her poetry laid over her father's riddims</span></a></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 302 · East wing</div><h3>The Podcast Room</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/signe.jpg" alt="Mojiba Ase smiling outdoors beside Signe, May 2026" />
+              <figcaption>Mojiba beside Signe, May 2026 — the voice travels with company.</figcaption>
+            </figure>
+            <p><b>Good Gas Mondays, Ep. 44</b> (Aug 2, 2021, 53:10, with Krystal Tomlinson) — <i>“Mojiba Ase's Phoenix Story: How Death, Depression and Divorce revealed her Divinity.”</i> <a href="https://creators.spotify.com/pod/profile/krystal-tomlinson/episodes/Ep44---Mojiba-Ases-Phoenix-Story-How-Death--Depression-and-Divorce-revealed-her-Divinity-e15cd98" target="_blank" rel="noopener">Listen on Spotify</a>.</p>
+            <p><b>Reggae Uprising Podcast — “Rastafari Legacy”</b> (Dec 15, 2021, 1 hr 42 min) — her fullest public profile, and the single source for her six book titles. <a href="https://podcast.app/reggae-uprising-podcast-p946618/episodes?page=16" target="_blank" rel="noopener">Reggae Uprising episodes</a>.</p>
+            <p><b>Drop Da Biscuit</b> — her interview plays alongside her own tracks. <b>Chimurenga Radio / Pan African Space Station</b> (Feb 14, 2023) — a programme on the Mystic Revelation of Rastafari with Mojiba's commentary.</p>
+            <div class="card"><div class="kick">The house's own chairs</div>
+              <p><b>Morpheus asks, Mojiba answers</b> — the virtual podcast with Master Paul. <span class="flag">Link coming from Master Paul — the same show is featured on Floor 5</span></p>
+              <p>House record (ChatGPT export, Feb 2026): the <b>“I Am Survivor”</b> launch, Feb 17, 2026 — an AMA virtual podcast series with Mojiba as host and constant throughline, campaign “Love Thyself and Thy Neighbor”, ten short questions answered by WhatsApp voice notes. <span class="flag">House record — labelled as such</span></p>
+            </div>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 302</p><a class="screen" href="https://www.youtube.com/watch?v=uzjJ2Dp-gCY" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Mystic Revelation — On The Airwaves</span><span class="vsub">YouTube · her father's ensemble, via Music Is My Sanctuary</span></a></div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 2 · Room 302</p><div class="screen"><span class="play">▣</span><span class="vtitle">Morpheus Asks, Mojiba Answers</span><span class="vsub">The virtual podcast with Master Paul — link coming from Master Paul</span></div></div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 3 · Room 302</p><div class="screen"><span class="play">▣</span><span class="vtitle">The Phoenix Story, On Film</span><span class="vsub">Panel waiting — her Good Gas Mondays telling is audio; hear it at the Spotify link above</span></div></div>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="4">▲ Her story &amp; gallery — Floor 4</button>
+        <p class="floorfoot">Sources: Good Gas Mondays Ep. 44 (Spotify) · Reggae Uprising, Dec 15, 2021 · Chimurenga / PASS, Feb 14, 2023.</p>
+      </article>
+
+      <!-- ============ 4 : HER STORY & GALLERY ============ -->
+      <article class="floor f-4" data-floor="4">
+        <div class="numbanner"><div class="bignum">4</div><div>
+          <div class="kick">Floor 4 · Reconstruct, Plan, Secure</div><h2>Her Story &amp; The Gallery</h2>
+          <p class="numtheme">The foundation — her life, her books, her creative art</p></div></div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 401 · West wing</div><h3>Her Story</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/portrait.jpg" alt="Portrait of Mojiba Ase in a flowing green dress — her About Me portrait" />
+              <figcaption>Mojiba in green — her portrait, front and centre, where it belongs.</figcaption>
+            </figure>
+            <p>Born in the <b>fall of '72</b>, daughter of Count Ossie. Death, depression and a painful divorce came — and she rose above them all: the <b>Phoenix Story</b>. She is a mother of three glorious princesses — among them <b>Genesis</b>, who sings (Floor 2), and <b>Destinee Condison</b>, a photographer — it was Destinee who photographed the Atmos story of her mother (Jul 18, 2022). Artist, mother, healer.</p>
+            <div class="card"><div class="kick">Verified words — Atmos, Jul 18, 2022</div>
+              <p>“I trust nature to protect us because she always has for me and my kids.”</p>
+              <p>“My hair was not planned. My hair represents my heart.”</p>
+              <p>“What you give is what's going to come back to you. But I also know the power of life cannot be destroyed.”</p>
+            </div>
+            <h3>Her Books — the whole shelf, honestly labelled</h3>
+            <p>Six titles, one source only (Reggae Uprising Podcast, Dec 15, 2021) — plus Amowode from house records. Only one is verified in print:</p>
+            <div class="book"><div class="spine" style="background:#0d5c46">S</div><div><b>Self Magic</b> — as Mojiba Romanetti<p>Paperback, Independently Published, Jun 17, 2020 · 36 pages · ISBN B08BD9D27R / 9798654018960 · <b>$25.00</b> · No reviews yet. “This book is for anyone who wants to take a deeper journey into self. It reveals the true nature and power of humanity. Medicine for the mind body and soul.”</p><p><a href="https://www.amazon.co.uk/self-magic-Mojiba-Romanetti/dp/B08BD9D27R" target="_blank" rel="noopener"><b>Buy Self Magic — Amazon UK, $25</b></a> — the only verified buy link in this building.</p></div></div>
+            <div class="book"><div class="spine" style="background:var(--green)">P</div><div><b>Peace Over Anger</b><p><span class="flag">Unverified · listed only — title only, no listing, no ISBN, no date, no price</span></p></div></div>
+            <div class="book"><div class="spine" style="background:var(--red)">A</div><div><b>Akette Fundeh Love — Count Ossie &amp; Mojiba</b><p><span class="flag">Unverified · listed only</span></p></div></div>
+            <div class="book"><div class="spine" style="background:#8a6410">Y</div><div><b>Yoniverse Journey</b><p><span class="flag">Unverified · listed only</span></p></div></div>
+            <div class="book"><div class="spine" style="background:#5b2a6e">E</div><div><b>Epiphany — Abuse Theory: Memoirs of Moji</b><p><span class="flag">Unverified · listed only</span></p></div></div>
+            <div class="book"><div class="spine" style="background:#7a4a12">A</div><div><b>Amowode</b><p>House records only. <span class="flag">Unverified — no listing anywhere; a 2007 date is NOT settled and is not printed as fact</span></p></div></div>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 401</p><a class="screen" href="https://www.youtube.com/watch?v=buC4JxFn_kk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“I AM” — Her Story In Her Voice</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 401</p><video controls preload="metadata" playsinline src="assets/gift-film.mp4"></video><p class="vcap">🎬 A gift film for Mojiba, from the AMA studio.</p></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 401</p><a class="screen" href="https://www.youtube.com/watch?v=ved3z-j5Xv8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">11:11 — The Album Her Story Sings</span><span class="vsub">YouTube</span></a></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 402 · East wing</div><h3>The Gallery — All Twenty-Eight Pictures</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <p>She is creative — painted art, handmade clothing, designs — and she loves African art. Her handmade <b>calabash bowls and purses</b> are artwork too (Atmos verified: she handmakes them); they hang here and sit in the shop on Floor 8. No invented artwork titles or prices — only what is sourced. All twenty-eight pictures, large:</p>
+            <figure class="photo"><img src="assets/pics/mango.jpg" alt="Mojiba Ase in a magenta dress before a mango tree" /><figcaption>1 · Before the mango tree — photo by Destinee Condison (Atmos, 2022). The front of this building.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/portrait.jpg" alt="Mojiba Ase in a green dress — About Me portrait" /><figcaption>2 · The green-dress portrait (about.me).</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/river.jpg" alt="Mojiba Ase in a river wearing an orange LOVE IS t-shirt and gold veil" /><figcaption>3 · By the river — orange “LOVE IS” tee, gold veil.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/lane-pair.jpg" alt="Mojiba Ase in green at a big drum with Lane beside her" /><figcaption>4 · Mojiba and Lane at the big drum.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/lane.jpg" alt="Lane in a pink cherry-blossom kimono beside a drum" /><figcaption>5 · Lane in the pink cherry-blossom kimono.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/jablogz.jpg" alt="Mojiba Ase smelling a blue flower, eyes closed" /><figcaption>6 · Smelling a blue flower, eyes closed.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/signe.jpg" alt="Mojiba Ase beside Signe outdoors, May 2026" /><figcaption>7 · With Signe, May 2026.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/skool.jpg" alt="Mojiba Kulchah 777 stylized profile artwork with peacock feathers" /><figcaption>8 · “Mojiba Kulchah 777” — her stylized Skool profile artwork (artwork, not a straight photo).</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/ossie.jpg" alt="Count Ossie seated with a hand drum, wearing a white tam and tunic" /><figcaption>9 · Count Ossie, seated with his drum (© The Gleaner Co. Ltd.) — his pictures live in the Shrine, Floor 11; shown here to complete the set of twenty-eight.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/ossie-drummers.jpg" alt="Count Ossie seated with two other drummers" /><figcaption>10 · Count Ossie with two drummers.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/wareika-comic.jpg" alt="Wareika Hill comic page from the Trombone Man comic by Adam Reeves" /><figcaption>11 · The Wareika Hill comic page — <b>artwork</b> (Trombone Man comic, Adam Reeves), not a photo.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/ossie-memorial-poster.jpg" alt="Poster for the 50th Memorial Gathering for Dada Count Ossie — the Father of Nyabinghi Drumming — Heroes Day, Sunday October 18, 2026, with Count Ossie in a white tam and tunic above three Nyabinghi drums" /><figcaption>12 · The 50th Memorial Gathering poster — for Dada Count Ossie, the Father of Nyabinghi Drumming. Heroes Day, Sunday October 18, 2026, 2PM to 8PM — Grounation, Mystic Revelation of Rastafari Drumming &amp; Chanting. “Isn't it ironic that on Heroes Day a hero transitioned.”</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/think-life-black-tee.jpg" alt="A young woman with Rasta-coloured braids on a Kingston street wearing Mojiba's black Think Life t-shirt — a gold brain-maze lightbulb above the words Think Life, Life Is a Maze Think Life and Find Your Way Out" /><figcaption>13 · Think Life — the black tee, worn on a Kingston street. Mojiba's words on it: “Life is a maze — think life and find your way out. The only way to conquer negativity is to remain positive.” — Mojiba.</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/think-life-white-tee.jpg" alt="A young woman with dreadlocks and an orange beret on King Street, Kingston, wearing Mojiba's white Think Life t-shirt with a brain-maze and lightbulb design and the words Life Is a Maze, Find Your Way Out" /><figcaption>14 · Think Life — the white tee, King Street, Kingston. “Think Life — Life Is a Maze, Find Your Way Out.”</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-love.jpg" alt="Book cover — LOVE, A Rasta Girl Story, By Mojiba" /><figcaption>15 · LOVE — A Rasta Girl Story, By Mojiba</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-goddess-glow-guru.jpg" alt="Book cover — GODDESS GLOW GURU, 12 Celestial Mantras, Beauty Is heART!, Mojiba Ase — Celestial Vault" /><figcaption>16 · GODDESS GLOW GURU — 12 Celestial Mantras, Beauty Is heART!, Mojiba Ase — Celestial Vault</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-mojibaism.jpg" alt="Book cover — MOJIBAISM, RETURN TO SELF - Mojiba, A Coffee Book of Sacred Reminders" /><figcaption>17 · MOJIBAISM — RETURN TO SELF - Mojiba, A Coffee Book of Sacred Reminders</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-philosophy-opinions.jpg" alt="Book cover — PHILOSOPHY &amp; OPINIONS OF MOJIBA, By Mojiba Kulchah" /><figcaption>18 · PHILOSOPHY &amp; OPINIONS OF MOJIBA, By Mojiba Kulchah</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-17.jpg" alt="Book cover — 17, Poe-hymns of Spirituality, Philosophy &amp; Self Love, Mojiba Ase'" /><figcaption>19 · 17 — Poe-hymns of Spirituality, Philosophy &amp; Self Love, Mojiba Ase'</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-moji-heartbeat.jpg" alt="Book cover — Moji and the Heartbeat of the Hills, By Shilo E" /><figcaption>20 · Moji and the Heartbeat of the Hills, By Shilo E</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-count-ossie.jpg" alt="Book cover — THE LEGENDARY COUNT OSSIE, TRIBUTES FROM ACROSS THE WORLD, COMPILED BY MOJIBA A.K.A COUNT OSSIE PICKNEY" /><figcaption>21 · THE LEGENDARY COUNT OSSIE — TRIBUTES FROM ACROSS THE WORLD, COMPILED BY MOJIBA A.K.A COUNT OSSIE PICKNEY</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-tias-life-lessons.jpg" alt="Book cover — Tia's Life Lessons by Mojiba" /><figcaption>22 · Tia's Life Lessons by Mojiba</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-relationship-realities.jpg" alt="Book cover — RELATIONSHIP REALITIES FOR YOUNG PEOPLE, A No-BS Guide to Love, Lust, Self-Respect &amp; Sanity, By MOJIBA" /><figcaption>23 · RELATIONSHIP REALITIES FOR YOUNG PEOPLE — A No-BS Guide to Love, Lust, Self-Respect &amp; Sanity, By MOJIBA</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-womb-healing-cards.jpg" alt="Book cover — Mojiba Kulchah, Womb Healing Medit8tion Cards, 30 Sacred Cards For Daily Use" /><figcaption>24 · Mojiba Kulchah — Womb Healing Medit8tion Cards, 30 Sacred Cards For Daily Use</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-ras-tafari.jpg" alt="Book cover — RAS TAFARI &amp; EMPRESS MENEN, Rise and Shine, ACTIVITIES FOR CHILDREN, BY MOJIBA" /><figcaption>25 · RAS TAFARI &amp; EMPRESS MENEN — Rise and Shine, ACTIVITIES FOR CHILDREN, BY MOJIBA</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-amy-jacques-garvey.jpg" alt="Book cover — AMY JACQUES GARVEY, KNOW YOURSELF, Activities For Children, By President Mojiba" /><figcaption>26 · AMY JACQUES GARVEY — KNOW YOURSELF, Activities For Children, By President Mojiba</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/book-enter-me.jpg" alt="Book cover — ENTER ME, Mojiba Ase - Celestial Vault" /><figcaption>27 · ENTER ME — Mojiba Ase - Celestial Vault</figcaption></figure>
+            <figure class="photo"><img src="assets/pics/warrior-prayer-hands.jpg" alt="Prayer hands with white doves against a bright blue sky — WARRIOR" /><figcaption>28 · Prayer hands with doves — WARRIOR</figcaption></figure>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 402</p><a class="screen" href="https://www.youtube.com/watch?v=8PKQMcrEodk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“One Perfect Love”</span><span class="vsub">YouTube · the gallery, with music</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 402</p><video controls preload="metadata" playsinline src="assets/lane-film.mp4"></video><p class="vcap">🎬 The Lane Film — Mojiba at the drum. A gift film from the AMA studio.</p></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 402</p><a class="screen" href="https://www.youtube.com/watch?v=iuj8zEEUkS0" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“Four Hundred Years” — Grounation (1973)</span><span class="vsub">YouTube · Count Ossie &amp; the Mystic Revelation of Rastafari</span></a></div>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="5">▲ Sharing spiritual — Floor 5</button>
+        <p class="floorfoot">Sources: Atmos, Jul 18, 2022 · Amazon UK, <i>Self Magic</i> listing · Reggae Uprising, Dec 15, 2021 (book titles).</p>
+      </article>
+
+      <!-- ============ 5 : SHARING SPIRITUAL — INTERACTIVE ============ -->
+      <article class="floor f-5" data-floor="5">
+        <div class="numbanner"><div class="bignum">5</div><div>
+          <div class="kick">Floor 5 · Change — Sharing Spiritual</div><h2>Scorpio &amp; Destiny</h2>
+          <p class="numtheme">Interactive — share, listen, take part. This floor is yours to touch.</p></div></div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 501 · West wing</div><h3>The Scorpio Room</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/skool.jpg" alt="Mojiba Kulchah 777 artwork in red and orange with peacock feathers" />
+              <figcaption>Red and black — her colours. Her “Mojiba Kulchah 777” artwork watches over this room.</figcaption>
+            </figure>
+            <p>A dark room, red and black. Three candles stand here — <b>tap each candle to light it</b> and take its teaching:</p>
+            <div class="candles">
+              <button class="candle" data-fact="She is Scorpio — born in the fall of '72, under the sign of depth and rising."><span class="flame">🕯️</span><b>Candle I</b><span class="fact">Tap to light</span></button>
+              <button class="candle" data-fact="Her number is 11 — the master number inside her Life Path 11/2, and the name of her album: 11:11."><span class="flame">🕯️</span><b>Candle II</b><span class="fact">Tap to light</span></button>
+              <button class="candle" data-fact="Red and black are her colours — the colours of this room, and of her artwork above."><span class="flame">🕯️</span><b>Candle III</b><span class="fact">Tap to light</span></button>
+            </div>
+            <button class="sharebtn" data-share>↗ Share this room</button>
+            <p><span class="flag">Gap, honestly marked: no Scorpio-specific video of hers was found — the panels below carry Kingston by night and her own voice instead.</span></p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 501</p><a class="screen" href="https://www.youtube.com/watch?v=cHde6Ijdrwg" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Kingston By Night</span><span class="vsub">YouTube · the dark this room is lit against</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 501</p><a class="screen" href="https://www.youtube.com/watch?v=buC4JxFn_kk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“I AM” — Mojiba Ase</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 501</p><a class="screen" href="https://www.youtube.com/watch?v=qk0-Drnm7r8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Kingston Nights</span><span class="vsub">YouTube</span></a></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 502 · East wing</div><h3>Mayan Destiny</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/mango.jpg" alt="Mojiba Ase in a magenta dress before a mango tree" />
+              <figcaption>Under the mango tree — where destiny is read quietly.</figcaption>
+            </figure>
+            <p>Her Mayan sign carries the <b>vulture — Cib</b>: the cleanser, the one who clears what is finished so life can begin again. In the Mayan sense she is a <b>karmic cleanser</b> — which is why people come to her for healing. Tap the vulture:</p>
+            <button class="bigact" id="cibBtn">🦅 Cib — the Vulture<span class="fact" id="cibFact">Tap to reveal the teaching</span></button>
+            <button class="sharebtn" data-share>↗ Share this room</button>
+            <div class="card"><div class="kick">Featured here — the podcast</div>
+              <p class="bigquote">🎙 Podcast with Master Paul (virtual) — link coming from Master Paul.</p>
+              <p>Master Paul recorded a virtual podcast with Mojiba, and this floor — sharing spiritual, interactive — is its featured home. Its name and link are his to give; nothing is invented in its place. The same show waits in Room 302 on Floor 3.</p>
+            </div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 1 · Room 502</p><div class="screen"><span class="play">🎙</span><span class="vtitle">Podcast with Master Paul (virtual)</span><span class="vsub">Link coming from Master Paul</span></div></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 502</p><a class="screen" href="https://www.youtube.com/watch?v=ved3z-j5Xv8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">11:11 — Full Album</span><span class="vsub">YouTube · destiny, in her father's riddims</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 502</p><a class="screen" href="https://www.youtube.com/watch?v=8PKQMcrEodk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“One Perfect Love”</span><span class="vsub">YouTube</span></a></div>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="6">▲ Wellness — Floor 6</button>
+        <p class="floorfoot">Mayan teaching and numbers: house numerology record · no exact birth date is published anywhere in this building — only “fall of '72”.</p>
+      </article>
+
+      <!-- ============ 6 : WELLNESS ============ -->
+      <article class="floor f-6" data-floor="6">
+        <div class="numbanner"><div class="bignum">6</div><div>
+          <div class="kick">Floor 6 · Health, Fix, Harmonize</div><h2>Wellness — Master Thyself</h2>
+          <p class="numtheme">Community · care · six looks after everybody</p></div></div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 601 · West wing</div><h3>Self Love</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/river.jpg" alt="Mojiba Ase standing in a river in an orange LOVE IS t-shirt and a sheer gold veil" />
+              <figcaption>By the river — “LOVE IS” worn on her chest, standing in living water. This room's picture, large, where it belongs.</figcaption>
+            </figure>
+            <p>She is founder of <b>S.E.L.F LOVE WORLD</b> and of <b>J.R.A.W.I</b> (Reggae Uprising, Dec 15, 2021). Her formula, printed on her own workshop flyer:</p>
+            <div class="card"><div class="kick">Her formula</div>
+              <p class="bigquote">M = S × T × V × A</p>
+              <p><b>Mindset · Source · Thought · Vibration · Action.</b> And her verified teaching: <i>“MENTAL HEALTH IS YOUR ULTIMATE WEALTH. SELF LOVE IS THE ULTIMATE. WITHOUT IT LIFE IS WORTHLESS.”</i> <span class="flag">What “S.E.L.F” expands to was not found — not guessed here</span></p>
+            </div>
+            <p>Her workshops with <b>Empress Isheba</b> of Alkebulan Empress Sounds, both verified: <b>Fri Jun 26, 2026, 11am–2pm, online</b> — “Mental Health &amp; Wholesome Livity”: the power of relationships, strategies for overall wellness, effective communication, grounding, why our brains must be exposed to positivity, and the long-term benefits of self love (sponsor: Royal Community Support Services, Chesapeake VA). And <b>Sun Sep 27, 2026, 7–9pm EST</b> — “Return To Self”: how to choose peace, knowing your purpose, honoring your presence; donations accepted, access by DM/email.</p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 601</p><a class="screen" href="https://www.youtube.com/watch?v=8PKQMcrEodk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“One Perfect Love”</span><span class="vsub">YouTube · self love, sung</span></a></div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 2 · Room 601</p><div class="screen"><span class="play">▣</span><span class="vtitle">“Return To Self” — The Webinar</span><span class="vsub">Panel waiting — the Sep 2026 webinar film, when she shares it</span></div></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 601</p><a class="screen" href="https://www.youtube.com/watch?v=buC4JxFn_kk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“I AM”</span><span class="vsub">YouTube · the affirmation itself</span></a></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 602 · East wing</div><h3>Wellness — Her Natural Healing</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/signe.jpg" alt="Mojiba Ase smiling outdoors beside Signe, May 2026" />
+              <figcaption>Mojiba outdoors with Signe — healing starts outside, in the green.</figcaption>
+            </figure>
+            <p>Her natural healing, verified by Atmos (Jul 18, 2022): <b>magenta Madagascar periwinkle</b> brewed as tea for colds; <b>aloe gel</b> with juice, honey, lemon and lavender for stomach-virus tonics. She handmakes her own line of <b>clothing, oils and hair moisturizers</b>, and carves <b>bowls and purses from the calabash tree</b>. Healing herbs stand in this room beside her — Master Paul's addition, and hers by practice.</p>
+            <div class="card"><p class="bigquote">“I trust nature to protect us because she always has for me and my kids.”</p><p>— Mojiba Ase, Atmos, Jul 18, 2022 (verified quote)</p></div>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 602</p><a class="screen" href="https://www.youtube.com/watch?v=O3BvnSCDUz0" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Kingston Green</span><span class="vsub">YouTube · the island that grows her medicine</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 602</p><a class="screen" href="https://www.youtube.com/watch?v=ved3z-j5Xv8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">11:11 — Full Album</span><span class="vsub">YouTube · rest, with rhythm</span></a></div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 3 · Room 602</p><div class="screen"><span class="play">▣</span><span class="vtitle">Her Healing Kitchen</span><span class="vsub">Panel waiting — a film of her tonics and teas, when she shares one</span></div></div>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="7">▲ Numerology &amp; Ghana — Floor 7</button>
+        <p class="floorfoot">Sources: Atmos, Jul 18, 2022 · Alkebulan Empress Sounds workshop flyers, Jun &amp; Sep 2026.</p>
+      </article>
+
+      <!-- ============ 7 : NUMEROLOGY & GHANA ============ -->
+      <article class="floor f-7" data-floor="7">
+        <div class="numbanner"><div class="bignum">7</div><div>
+          <div class="kick">Floor 7 · Spiritual — Ask And Know</div><h2>Numerology &amp; Ghana</h2>
+          <p class="numtheme">The seeker's floor — her numbers, and the Akan roots she teaches</p></div></div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 701 · West wing</div><h3>Numerology</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/skool.jpg" alt="Mojiba Kulchah 777 stylized artwork" />
+              <figcaption>Her “Mojiba Kulchah 777” artwork — 777, the seeker's number, is in her name for a reason.</figcaption>
+            </figure>
+            <div class="statrow">
+              <div class="stat"><b>11/2</b><span>Life Path</span></div>
+              <div class="stat"><b>1</b><span>Attitude — the Director</span></div>
+              <div class="stat"><b>8</b><span>Psyche — Empowered Mind of Managers</span></div>
+            </div>
+            <p>First-name numerology and the life path of the day; the nine attitudes; attitude number plus the realm of the day — that is her personal experience, taught her way. Five numerology teaching films stand in this room's panels and below the stairs:</p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 701</p><a class="screen" href="https://www.youtube.com/watch?v=ZJFJNd1wo7U" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Numerology Teaching I</span><span class="vsub">YouTube · from her teaching shelf</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 701</p><a class="screen" href="https://www.youtube.com/watch?v=oLWyIDmQlRw" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Numerology Teaching II</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 701</p><a class="screen" href="https://www.youtube.com/watch?v=17IOcXxCRkI" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Numerology Teaching III</span><span class="vsub">YouTube</span></a></div>
+            <p>Two more on the stairs: <a href="https://www.youtube.com/watch?v=H7gtG9lWx6c" target="_blank" rel="noopener">Teaching IV</a> · <a href="https://www.youtube.com/watch?v=_riG-Y-mutY" target="_blank" rel="noopener">Teaching V</a>.</p>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 702 · East wing</div><h3>Ghana &amp; Pan-Africa</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/mango.jpg" alt="Mojiba Ase in a magenta dress before a mango tree" />
+              <figcaption>Under the mango tree — one root, two shores.</figcaption>
+            </figure>
+            <p>Her Ghana thread: she is <b>Afua</b> — the Akan day-name for a Friday-born girl (a Friday boy is Kofi). The Akan day-names: <b>Kwaku · Afua · Abena · Ama</b>… and <b>Anansi</b>, the Akan trickster-spider who carried the stories across the water. Read him in full: <a href="https://americanliterature.com/childrens-stories/how-anansi-got-his-stories" target="_blank" rel="noopener">“How Anansi Got His Stories”</a> (Barker &amp; Sinclair, 1917) · <a href="https://www.britannica.com/topic/Ananse" target="_blank" rel="noopener">Britannica on Ananse</a>.</p>
+            <div class="grid2">
+              <div class="tile"><div class="sym">🌀</div><b>Sankofa</b><p>Learn from the past to prepare for the future.</p></div>
+              <div class="tile"><div class="sym">☀️</div><b>Gye Nyame</b><p>“(I fear no one) except God.”</p></div>
+              <div class="tile"><div class="sym">🐏</div><b>Dwennimmen</b><p>The ram's horns — humility and strength.</p></div>
+              <div class="tile"><div class="sym">🕸️</div><b>Kente</b><p>The spider-web legend: two farmers watched a spider spin its web, and wove what they saw. Colours: red — sacrifice · blue — peace · green — growth · yellow/gold — wealth and royalty. (<a href="https://smarthistory.org/adinkra-cloth/" target="_blank" rel="noopener">Smarthistory, Adinkra cloth</a>)</p></div>
+            </div>
+            <p>Two threads are kept distinct in this house, the way the research keeps them: the <b>Ghana thread</b> (Akan, Anansi, kente, adinkra) lives here. The <b>Congo thread</b> — Kumina — lives in Room 1102, Jamaica Roots. They are not the same thread.</p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 702</p><a class="screen" href="https://www.youtube.com/watch?v=yxN45R1KP5Q" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Fante-Akan Day Names</span><span class="vsub">YouTube · Friday girl = Afua</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 702</p><a class="screen" href="https://www.youtube.com/watch?v=WZYg8w3gabs" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Anansi — The Stories Begin</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 702</p><a class="screen" href="https://www.youtube.com/watch?v=j0FcJ9pX0cE" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Anansi And The Pot Of Wisdom</span><span class="vsub">YouTube</span></a></div>
+            <p>More Anansi on the stairs: <a href="https://www.youtube.com/watch?v=-ssGIDqdfk4" target="_blank" rel="noopener">Anansi III</a> · <a href="https://www.youtube.com/watch?v=dvsoKem53Ko" target="_blank" rel="noopener">told by Denzel Washington (UB40)</a> · <a href="https://www.youtube.com/watch?v=m3wHUheVyX8" target="_blank" rel="noopener">Anansi V</a> · <a href="https://www.youtube.com/watch?v=y12kU317q6Y" target="_blank" rel="noopener">Anansi VI</a>. More Ghana: <a href="https://www.youtube.com/watch?v=O185BUM5Sz4" target="_blank" rel="noopener">Ghana II</a> · <a href="https://www.youtube.com/watch?v=6M5kEnirY-E" target="_blank" rel="noopener">Ghana III</a> · <a href="https://www.youtube.com/watch?v=lzmQCRmq1PA" target="_blank" rel="noopener">Ghana IV</a> · <a href="https://www.youtube.com/watch?v=Ai-soYz4E8w" target="_blank" rel="noopener">Ghana V</a> · <a href="https://www.youtube.com/watch?v=orAZ9W7F52U" target="_blank" rel="noopener">Ghana VI</a> · <a href="https://www.youtube.com/watch?v=H6ZH44DB6Bo" target="_blank" rel="noopener">Ghana VII</a>.</p>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="8">▲ The shop — Floor 8, finance</button>
+        <p class="floorfoot">Sources: Britannica, Ananse · UNESCO, African Renaissance through culture and history · Smarthistory, Adinkra cloth.</p>
+      </article>
+
+      <!-- ============ 8 : THE SHOP — FINANCE ============ -->
+      <article class="floor f-8" data-floor="8">
+        <div class="numbanner"><div class="bignum">8</div><div>
+          <div class="kick">Floor 8 · Money, Empower, Manifest — Finance</div><h2>The Shop</h2>
+          <p class="numtheme">Her Psyche 8 floor — the empowered mind, at work</p></div></div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 801 · West wing</div><h3>Mojiba Teez Much &amp; Such — The Shop (Mockup)</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/signe.jpg" alt="Mojiba Ase smiling outdoors beside Signe, May 2026" />
+              <figcaption>The shopkeeper, out gathering what she makes.</figcaption>
+            </figure>
+            <p>This shop is a <b>mockup on her own website</b> — <a href="https://mojibaasethemogul.com/" target="_blank" rel="noopener">mojibaasethemogul.com</a>. She does not sell through anybody else online; she sells on her own site. So everything she has is shelved here with every price marked <b>PENDING</b> — no invented prices, no outside shop links. Her brand is real: <b>“Mojiba Teez Much &amp; Such”</b> (about.me, 2012) — producer of unusual motivational TEEZ, SHAWLS, unique wrap skirts, dresses and head wraps; also a natural body products designer and agent. “I live to KREATE and I KREATE to live.”</p>
+            <div class="grid2">
+              <div class="tile shopitem"><div class="sym">👕</div><b>Motivational Teez</b><p>Unusual motivational tees — her written word, worn.</p><div class="price">Price pending</div></div>
+              <div class="tile shopitem"><div class="sym">🧣</div><b>Shawls</b><p>From Mojiba Teez Much &amp; Such.</p><div class="price">Price pending</div></div>
+              <div class="tile shopitem"><div class="sym">👗</div><b>Wrap Skirts &amp; Dresses</b><p>Unique wrap skirts and dresses, handmade.</p><div class="price">Price pending</div></div>
+              <div class="tile shopitem"><div class="sym">👑</div><b>Head Wraps</b><p>Crowns, in cloth.</p><div class="price">Price pending</div></div>
+              <div class="tile shopitem"><div class="sym">🧴</div><b>Natural Body Products</b><p>She designs them herself — and her handmade oils and hair moisturizers (Atmos verified).</p><div class="price">Price pending</div></div>
+              <div class="tile shopitem"><div class="sym">🥣</div><b>Calabash Bowls &amp; Purses</b><p>Carved by her own hands from the calabash tree (Atmos verified). Artwork too — see the Gallery.</p><div class="price">Price pending</div></div>
+              <div class="tile shopitem"><div class="sym">🫙</div><b>Scented Drums — Moji's Essence</b><p>Perfume oil, partly found: Instagram @countossieculchah, Apr 19, 2026 — a brown amber spray bottle “Scented Drums” with Count Ossie's portrait; body oils with Selassie I and Marcus Garvey, “Made in Holy Love Jamaica W.I.” (<a href="https://www.instagram.com/p/DXUcaJwEUDd/" target="_blank" rel="noopener">see the post</a>)</p><div class="price">Price pending</div></div>
+              <div class="tile shopitem"><div class="sym">📚</div><b>Her Six Books</b><p>The full shelf from Floor 4. Five are listed-only; <i>Self Magic</i> is the one real buy — $25 at Amazon UK, linked on Floor 4.</p><div class="price">Price pending (except Self Magic, $25)</div></div>
+              <div class="tile shopitem"><div class="sym">💿</div><b>11:11 — The Album</b><p>CDr gatefold digipack (Discogs). Listed at 16.99 EUR in the IRIE Records Jan 2018 catalogue — a catalogue listing, not a shop price.</p><div class="price">Price pending</div></div>
+              <div class="tile shopitem"><div class="sym">🎵</div><b>Black Rasta Woman — EP</b><p>Four tracks, 2017 listing (Online Radio Box).</p><div class="price">Price pending</div></div>
+            </div>
+            <p><span class="flag">Ask Mojiba: the shop link and prices are a gap for HER to fill — this mockup invents none. Note: Count Ossie centenary tees sold by third parties are NOT her line and are not sold here.</span></p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 801</p><video controls preload="metadata" playsinline src="assets/lane-film.mp4"></video><p class="vcap">🎬 The Lane Film — Mojiba at the drum, from the AMA studio.</p></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 801</p><a class="screen" href="https://www.youtube.com/watch?v=ved3z-j5Xv8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">11:11 — Hear The Album On This Shelf</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 3 · Room 801</p><div class="screen"><span class="play">▣</span><span class="vtitle">The Shop Film</span><span class="vsub">Panel waiting — Mojiba Teez Much &amp; Such on film, when she shares one</span></div></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 802 · East wing</div><h3>Connect</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/skool.jpg" alt="Mojiba Kulchah 777 Skool profile artwork — stylized portrait with peacock feathers" />
+              <figcaption>Her Skool profile artwork — “Mojiba Kulchah 777”.</figcaption>
+            </figure>
+            <p>🎓 <b>Skool:</b> <a href="https://www.skool.com/@mojiba-kulchah-7829" target="_blank" rel="noopener">@mojiba-kulchah-7829</a> — “Mental Health – Self Love Educator. Founder of Mojiba Kulchah 777. Fascinated by Life &amp; Natural Healing. Creative Guru. Daughter of Count Ossie.” <span class="flag">No public Skool group run by her was found — “Mojiba Kulchah 777” is her brand/tagline, not a confirmed group</span></p>
+            <p>📸 <b>Instagram:</b> <a href="https://www.instagram.com/Selflove_cures/" target="_blank" rel="noopener">@Selflove_cures</a> · @countossiepickney_mojibaism777 · J.R.A.W.I's own page @countossiepickney_arts<br>
+            🧵 <b>Threads:</b> @countossiepickney_mojibaism777 (250 followers)<br>
+            📘 <b>Facebook:</b> “Oase Ashanti Mojiba” (5.9K followers)<br>
+            🌐 <b>Her site:</b> <a href="https://mojibaasethemogul.com/" target="_blank" rel="noopener">mojibaasethemogul.com</a><br>
+            ✉️ <b>Booking &amp; J.R.A.W.I:</b> countossiepickney@gmail.com</p>
+            <p><b>J.R.A.W.I</b> — Journey Reggae Artistes Written Innerviews (the spelling “Innerviews” is theirs): her written interview series with reggae artistes. Recent features, Nov 2026: Dahvid Slur, Blaak Lung, Ras Fuego, Tellah Dawkins, “Legendary Corey Harris”.</p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 802</p><a class="screen" href="https://www.youtube.com/watch?v=buC4JxFn_kk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“I AM” — Start The Conversation</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 802</p><a class="screen" href="https://www.youtube.com/watch?v=8PKQMcrEodk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“One Perfect Love”</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 3 · Room 802</p><div class="screen"><span class="play">▣</span><span class="vtitle">A J.R.A.W.I Innerview, On Film</span><span class="vsub">Panel waiting — the Innerviews are written; a film conversation is to come</span></div></div>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="9">▲ Radio &amp; the movie theatre — Floor 9</button>
+        <p class="floorfoot">Sources: about.me/MOJIBA (2012) · Atmos, Jul 18, 2022 · Instagram @countossieculchah, Apr 19, 2026 · Skool profile, read Dec 2026.</p>
+      </article>
+
+      <!-- ============ 9 : RADIO & MOVIE THEATRE ============ -->
+      <article class="floor f-9" data-floor="9">
+        <div class="numbanner"><div class="bignum">9</div><div>
+          <div class="kick">Floor 9 · Service, Complete</div><h2>Radio &amp; The Movie Theatre</h2>
+          <p class="numtheme">Nine carries everything home — listen, then watch</p></div></div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 901 · West wing</div><h3>Radio</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/ossie-drummers.jpg" alt="Count Ossie seated with two other drummers" />
+              <figcaption>Count Ossie with two drummers — the sound Jamaican radio was built on.</figcaption>
+            </figure>
+            <p>Jamaica, on the dial — listen to 70+ stations in the browser at <a href="https://radiojm.net/" target="_blank" rel="noopener"><b>radiojm.net</b></a>, no account needed:</p>
+            <p>Radio Jamaica 94FM (94.1/94.5, Kingston, since 1950) · FAME 95 FM (95.7) · ZIP 103 FM (103.1/103.9) · KOOL 97FM (97.5/97.9) · Fyah 105 FM (105.7/105.9) · The Edge 105 FM (105.3) · Bess 100 FM (100.5) · Love 101 FM (101.3/101.7, gospel since 1993) · Gospel JA FM (91.7–91.9) · Nationwide 90FM (90.3) · Riddim FM (102.1/102.5) · SLEEK Radio 93FM (UWI Mona) · KLAS ESPN Sports Radio (89.3/89.9) · GT Reggae Radio (online) · Alpha Boys School Radio (online). <span class="flag">IRIE FM (107.5/107.9) and Roots 96.1 FM are marked “ended” in Wikipedia's station list — verify before listing as live. Mojiba gave a Grounation Centennial interview on Roots 96.1 FM in Mar 2026.</span></p>
+            <p><b>Her own radio:</b> the Chimurenga / Pan African Space Station programme on the Mystic Revelation (Feb 14, 2023); Drop Da Biscuit; Roots 96.1 FM with Denise Isis Miller (Mar 2026); and “COUNT OSSIE PICKNEY” bookings.</p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 901</p><a class="screen" href="https://www.youtube.com/watch?v=uzjJ2Dp-gCY" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Mystic Revelation — Broadcast Session</span><span class="vsub">YouTube · via Music Is My Sanctuary</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 901</p><a class="screen" href="https://www.youtube.com/watch?v=AdutMc41RD0" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“Holy Mount Zion” — Karl Bryan &amp; Count Ossie (1970)</span><span class="vsub">YouTube · a Coxsone Dodd recording</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 901</p><a class="screen" href="https://www.youtube.com/watch?v=nZaVv4IuifI" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“Lumba” — Count Ossie</span><span class="vsub">YouTube</span></a></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 902 · East wing</div><h3>The Movie Theatre</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/wareika-comic.jpg" alt="Wareika Hill comic page — artwork from the Trombone Man comic" />
+              <figcaption>The Wareika Hill comic page — <b>artwork</b> (Trombone Man comic, Adam Reeves). Tonight's poster.</figcaption>
+            </figure>
+            <p>Take your seat. Tonight: Grounation, Nyabinghi, and the night Haile Selassie came to Jamaica.</p>
+            <div class="vidpanel"><p class="vlabel">Screen 1 · Room 902</p><a class="screen" href="https://www.youtube.com/watch?v=-0PIT4NsuOA" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Count Ossie — From The Reggae Museum</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Screen 2 · Room 902</p><a class="screen" href="https://www.youtube.com/watch?v=2tfJpcBlp-M" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“Once Upon A Time… Count Ossie 1926~1976 — The Heartbeat of Wareika”</span><span class="vsub">YouTube · Lyric Poupette tribute, 2026</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Screen 3 · Room 902</p><a class="screen" href="https://www.youtube.com/watch?v=f6taXVEOqQc" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Grounation Day — Haile Selassie's Visit, Apr 21, 1966</span><span class="vsub">YouTube</span></a></div>
+            <p>Also showing, on the stairs: <a href="https://www.youtube.com/watch?v=dUJ9FqNWKA4" target="_blank" rel="noopener">More from the Reggae Museum</a> · <a href="https://www.youtube.com/watch?v=11J_vCyozbU" target="_blank" rel="noopener">The Templehall Estate tribute night</a> · <a href="https://www.youtube.com/watch?v=MJWICjbDCrI" target="_blank" rel="noopener">A 1974 clip with Cedric Im Brooks</a> (description per Testpressing; the video itself was not viewed) · <a href="https://www.youtube.com/watch?v=oSdvEvYwntg" target="_blank" rel="noopener">Rockfort Rock — Dean Fraser</a> · <a href="https://www.youtube.com/watch?v=KBnAKH6Rd00" target="_blank" rel="noopener">Nyabinghi I</a> · <a href="https://www.youtube.com/watch?v=eNBPniDJSFM" target="_blank" rel="noopener">Nyabinghi II</a> · <a href="https://www.youtube.com/watch?v=92BQRsHioIw" target="_blank" rel="noopener">Nyabinghi with Sizzla, Bob Marley Museum 2012</a> · <a href="https://www.youtube.com/watch?v=vhuSOOm33f0" target="_blank" rel="noopener">Master Paul's tribute film — “You did it justice!” (her verdict, as he tells it, Mar 20, 2026)</a> · <a href="https://www.youtube.com/watch?v=7kWXLPd1Y3w" target="_blank" rel="noopener">His own voice — Kingston interview, Jun 14, 1972</a> (the original tape, kept as it is) · <a href="https://www.youtube.com/watch?v=biJYDeO_LYg" target="_blank" rel="noopener">“Narration” — from Grounation</a>.</p>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="10">▲ Play — Floor 10, entertainment</button>
+        <p class="floorfoot">Sources: Wikipedia, list of Jamaican radio stations · radiojm.net · The Reggae Museum (YouTube).</p>
+      </article>
+
+      <!-- ============ 10 : ENTERTAINMENT & GAMES ============ -->
+      <article class="floor f-10" data-floor="10">
+        <div class="numbanner"><div class="bignum">10</div><div>
+          <div class="kick">Floor 10 · A New Cycle — Joy, Play</div><h2>Entertainment &amp; Games</h2>
+          <p class="numtheme">Ten turns the wheel — music, drums, and play</p></div></div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 1001 · West wing</div><h3>Entertainment — Music &amp; Drums</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/lane-pair.jpg" alt="Mojiba Ase in green at a big drum with Lane beside her" />
+              <figcaption>Mojiba and Lane at the big drum — this room's picture, large, as ordered.</figcaption>
+            </figure>
+            <p>She performs with the <b>Mystic Revelation of Rastafari</b> — her father's own ensemble, still playing. Hear her on the <b>Inner Light Riddim</b> (OPL Music): <a href="https://open.spotify.com/embed/album/2RRF7lFGQaoMqtPpYeqGck" target="_blank" rel="noopener">the album on Spotify</a>. And in Oct 2026, Nat Birchall's “Peace &amp; Blessings” honoured her father with all three Nyabinghi drums sounding.</p>
+            <div class="drumrow">
+              <div class="drum"><div class="d">🪘</div><b>Funde</b><span>the heartbeat — the steady one-two, the heart telling us to do good</span></div>
+              <div class="drum"><div class="d">🪘</div><b>Bass</b><span>the thunder — the foundation, keeps the time</span></div>
+              <div class="drum"><div class="d">🪘</div><b>Repeater</b><span>the spirit — improvisation, the voice of the spirit</span></div>
+            </div>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 1001</p><video controls preload="metadata" playsinline src="assets/lane-film.mp4"></video><p class="vcap">🎬 The Lane Film — Mojiba at the drum, teaching the rhythm down the lane.</p></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 1001</p><a class="screen" href="https://www.youtube.com/watch?v=92BQRsHioIw" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Nyabinghi — With Sizzla, Bob Marley Museum 2012</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 1001</p><a class="screen" href="https://www.youtube.com/watch?v=KBnAKH6Rd00" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Nyabinghi Drumming</span><span class="vsub">YouTube</span></a></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 1002 · East wing</div><h3>Games</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/lane.jpg" alt="Lane in a pink cherry-blossom kimono beside a drum" />
+              <figcaption>Lane by the drum — every game here starts with a rhythm.</figcaption>
+            </figure>
+            <p>The games in this room are drawn from <b>Fatherland</b> and <b>ProPhete Universal</b> — the house's own shelves. <span class="flag">Games coming from the house — the inventory is to be confirmed from the repo; no game titles are invented here</span></p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 1002</p><a class="screen" href="https://www.youtube.com/watch?v=eNBPniDJSFM" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Nyabinghi — Play Along</span><span class="vsub">YouTube · clap the funde heartbeat: one-two, one-two</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 1002</p><a class="screen" href="https://www.youtube.com/watch?v=ved3z-j5Xv8" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">11:11 — Name That Track</span><span class="vsub">YouTube · twelve tracks — how many can you name?</span></a></div>
+            <div class="vidpanel reserved"><p class="vlabel">Video 3 · Room 1002</p><div class="screen"><span class="play">▣</span><span class="vtitle">The House Games</span><span class="vsub">Panel waiting — Fatherland &amp; ProPhete Universal titles, when the house confirms them</span></div></div>
+          </div>
+        </div>
+        <button class="nextbtn" data-goto="11">▲ The top floor — Floor 11, her roots &amp; the shrine</button>
+        <p class="floorfoot">Sources: Spotify, Inner Light Riddim (OPL Music) · drum roles as sourced in the tribute research.</p>
+      </article>
+
+      <!-- ============ 11 : SHRINE & JAMAICA ROOTS ============ -->
+      <article class="floor f-11" data-floor="11">
+        <div class="numbanner"><div class="bignum">11</div><div>
+          <div class="kick">Floor 11 · Master Number 11 — Illumination</div><h2>Her Roots &amp; Her Father's Shrine</h2>
+          <p class="numtheme">The top floor — where the drum began, and where Jamaica stands behind it</p></div></div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 1101 · West wing</div><h3>Roots — The Count Ossie Shrine</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/ossie.jpg" alt="Count Ossie seated with a hand drum, white tam and tunic — his classic portrait" />
+              <figcaption>Count Ossie — Oswald Williams (© The Gleaner Co. Ltd.).</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="assets/pics/ossie-drummers.jpg" alt="Count Ossie seated with two other drummers" />
+              <figcaption>Count Ossie with two of his drummers.</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="assets/pics/wareika-comic.jpg" alt="Wareika Hill comic page — artwork by Adam Reeves" />
+              <figcaption>The Wareika Hill comic page — <b>artwork</b> (Trombone Man comic, Adam Reeves), hung in the shrine as art.</figcaption>
+            </figure>
+            <figure class="photo">
+              <img src="assets/ossie-memorial.jpg" alt="Poster for the 50th Memorial Gathering for Dada Count Ossie, Heroes Day, Sunday October 18, 2026" />
+              <figcaption>The 50th Memorial Gathering poster — Heroes Day, Oct 18, 2026.</figcaption>
+            </figure>
+            <div class="card"><div class="kick">On his bass drum — Psalm 133</div>
+              <p class="bigquote">“Behold how good and how pleasant it is for brethren to dwell together in unity.”</p>
+            </div>
+            <p><b>Oswald Williams — Count Ossie</b> — born <b>26 March 1926</b> in St. Thomas (some sources give 1927 or c.1928); passed <b>Oct 18, 1976</b>, aged 50, <b>on National Heroes Day</b>, in a road accident — the dominant account; an older “trampled by a crowd” version is a conflicting minority account. Master drummer of <b>Wareika Hill</b>; founder of the <b>Mystic Revelation of Rastafari</b> (formed 1970, with Cedric “Im” Brooks and The Mystics).</p>
+            <p>His life: raised in <b>Bito</b>, a quarrying village above Bull Bay; drums in the Boys' Brigade and a marching band; Salt Lane, the Dungle, Brother Job, Watto King; Hurricane Charlie destroyed the Salt Lane camp in 1951; then the Wareika Hills camp off Adastra Road near Rockfort — groundations of 3–7 days, and the musicians who climbed the hill: Roland Alphonso, Cedric Brooks, Rico Rodriguez, Tommy McCook, Johnny Moore, Ernest Ranglin, Don Drummond, Jackie Mittoo, Lloyd Knibb, Wilton “Big Bra” Gaynair.</p>
+            <p>He performed for <b>Haile Selassie I on Apr 21, 1966</b> — still kept as <b>Grounation Day</b>. Gold medals at the Festival of Arts, 1965 and 1966. Carifesta, Guyana, 1972. <b>“Oh Carolina”</b> (Folkes Brothers, 1959/1960) — the first commercially released single to bring Rastafari traditional music into popular music, with his drums on it.</p>
+            <div class="statrow">
+              <div class="stat"><b>1973</b><span>Grounation — the triple LP</span></div>
+              <div class="stat"><b>1975</b><span>Tales of Mozambique</span></div>
+              <div class="stat"><b>1968</b><span>Soul Drums — a 7″ single, not an album</span></div>
+            </div>
+            <div class="drumrow">
+              <div class="drum"><div class="d">🪘</div><b>Funde</b><span>the heartbeat</span></div>
+              <div class="drum"><div class="d">🪘</div><b>Bass</b><span>the thunder · foundation &amp; time</span></div>
+              <div class="drum"><div class="d">🪘</div><b>Repeater</b><span>the spirit · improvisation</span></div>
+            </div>
+            <p><b>2026 — his centenary year:</b> his 100th birth year and 50 years since his passing. The <b>Grounation centennial, Mar 26, 2026</b>, at the House of Dread, 16 Deanery Road, Vineyard Town, Kingston, from 12 noon — hosted by the Mystic Revelation and the DARC Foundation, her slot billed <b>“AKWAABA–Mojiba-Time”</b>. And the <b>50th memorial, Heroes Day, Oct 18, 2026, 2–8 PM</b> — grounation, Mystic Revelation drumming and chanting, fifty years to the day since he transitioned on that same Heroes Day. His son <b>Time</b> plays the fundae drum in the group today. And his portrait rides into the world on her <b>“Scented Drums”</b> oil (Floor 8).</p>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 1101</p><a class="screen" href="https://www.youtube.com/watch?v=vhuSOOm33f0" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">The Tribute Film — Count Ossie Rising</span><span class="vsub">YouTube · Master Paul's tribute interview film, Mar 20, 2026 — her verdict, as he tells it: “You did it justice!”</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 1101</p><a class="screen" href="https://www.youtube.com/watch?v=iuj8zEEUkS0" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“Four Hundred Years” — Grounation (1973)</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 1101</p><a class="screen" href="https://www.youtube.com/watch?v=biJYDeO_LYg" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">“Narration” — From Grounation</span><span class="vsub">YouTube · his voice over his drums</span></a></div>
+          </div>
+        </div>
+        <div class="roomblock">
+          <div class="doorhead"><div class="doorpanel"></div><div class="dh-t"><div class="doortag">Room 1102 · East wing</div><h3>Jamaica Roots</h3></div><div class="doorpanel"></div></div>
+          <div class="roomcontent">
+            <figure class="photo">
+              <img src="assets/pics/mango.jpg" alt="Mojiba Ase in a magenta dress before a mango tree" />
+              <figcaption>Under the mango tree — the roots run from here to the Cockpit Country.</figcaption>
+            </figure>
+            <p>Up from Kingston to the <b>Cockpit Country</b> and <b>Nanny Town</b> — Maroon country. And standing over it all, Jamaica's <b>seven National Heroes</b>, every one by name:</p>
+            <div class="grid2">
+              <div class="tile"><b>Nanny of the Maroons</b><p>Queen Nanny — Maroon leader of the Windward Maroons, who held Nanny Town against the British.</p></div>
+              <div class="tile"><b>Marcus Garvey</b><p>Pan-African leader — the Black Star, and the Garvey thread in her father's teachings.</p></div>
+              <div class="tile"><b>Paul Bogle</b><p>Baptist deacon of Stony Gut, St. Thomas — leader of the Morant Bay protest, 1865.</p></div>
+              <div class="tile"><b>George William Gordon</b><p>Assemblyman who stood with the poor of St. Thomas — executed after Morant Bay.</p></div>
+              <div class="tile"><b>Sam Sharpe</b><p>Baptist preacher who led the 1831 Christmas Rebellion in St. James.</p></div>
+              <div class="tile"><b>Alexander Bustamante</b><p>Labour leader and Jamaica's first prime minister.</p></div>
+              <div class="tile"><b>Norman Manley</b><p>Statesman and premier — architect of modern Jamaica.</p></div>
+              <div class="tile"><b>And the resistance between them</b><p><b>Tacky's War</b> (1760) and <b>Three-Finger Jack</b> (Mansong, d. 1781) — the names the hills still carry.</p></div>
+            </div>
+            <p><b>The Kumina thread</b> — kept on its own root, as the research keeps it: Kumina came from the <b>Congo / Central Africa</b>, brought by indentured labourers from the Congo-Angola region in the 1840s–1860s, centred in <b>St. Thomas parish — the birthplace of Kumina</b>, Count Ossie's own parish. Dr <b>Olive Lewin</b> called it the strongest African retention in Jamaican folk culture. Its drums — <b>Kbandu</b> and <b>Playing Cast</b> — directly influenced Nyabinghi drumming. Congo thread here; the Ghana thread lives on Floor 7. Distinct, both honoured.</p>
+            <p><b>Anansi</b> walks this room too — the Akan spider's stories, told Jamaican-style (his classroom is Room 702).</p>
+            <p><b>She was there:</b> the <b>Cudjoe Salute Maroon festival</b>, Feb 27–Mar 1, 2025, Maroon Town, St. James — “Mojiba” on the lineup. And at the <b>Templehall Estate “Freedom Sounds” tribute</b>, Oct 25, 2009, Mojiba sang (Jamaica Gleaner).</p>
+            <div class="card"><div class="kick">The village fundraiser</div>
+              <p><b>“Revive Count Ossie Community Center”</b> — GoFundMe, organized by <b>Mani J</b>, East Kingston: a new roof, fresh paint, drums, a kitchen, a gift shop — and Mojiba named in it as bringing healing and self-love there. <a href="https://www.gofundme.com/f/revive-count-ossie-community-center/cl/o" target="_blank" rel="noopener"><b>Give on GoFundMe</b></a>.</p>
+            </div>
+            <div class="vidpanel"><p class="vlabel">Video 1 · Room 1102</p><a class="screen" href="https://www.youtube.com/watch?v=kZCJCBlLFEk" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Nanny Of The Maroons I</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 2 · Room 1102</p><a class="screen" href="https://www.youtube.com/watch?v=JHN1WzpqKSc" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Nanny Of The Maroons II</span><span class="vsub">YouTube</span></a></div>
+            <div class="vidpanel"><p class="vlabel">Video 3 · Room 1102</p><a class="screen" href="https://www.youtube.com/watch?v=O3BvnSCDUz0" target="_blank" rel="noopener"><span class="play">▶</span><span class="vtitle">Kingston — Where The Roots Drink</span><span class="vsub">YouTube</span></a></div>
+            <p>More Kingston on the stairs: <a href="https://www.youtube.com/watch?v=Cvk92thImwQ" target="_blank" rel="noopener">Kingston II</a> · <a href="https://www.youtube.com/watch?v=zL117xuCJMI" target="_blank" rel="noopener">Kingston III</a> · <a href="https://www.youtube.com/watch?v=cHde6Ijdrwg" target="_blank" rel="noopener">Kingston IV</a> · <a href="https://www.youtube.com/watch?v=qk0-Drnm7r8" target="_blank" rel="noopener">Kingston V</a>.</p>
+          </div>
+        </div>
+        <section class="body">
+          <div class="card"><div class="kick">Pandora, at the top of the tour</div>
+            <p>“Twenty-two stops, and you've seen them all — or ride again and catch what you missed. The elevator brings you home on its own: press L, love, and mind the doors. They sing.”</p>
+          </div>
+        </section>
+        <button class="nextbtn" data-goto="L">▼ Back to the Lobby — pick your floor</button>
+        <p class="floorfoot">Sources: Count Ossie — Wikipedia &amp; the tribute research (149 sources) · Jamaica Gleaner (Templehall, 2009) · GoFundMe — Revive Count Ossie Community Center, by Mani J · IRIE FM, Mar 2026 (centenary).</p>
+      </article>
+
+    </div>
+    <div class="doors" id="doors" aria-hidden="true">
+      <div class="door left"><span class="stripe s1"></span><span class="stripe s2"></span><span class="stripe s3"></span></div>
+      <div class="door right"><span class="stripe s1"></span><span class="stripe s2"></span><span class="stripe s3"></span></div>
+    </div>
+    <div class="doorsign" id="doorsign">· · ·</div>
+    </div>
+  </div>
+
+  <nav class="panel" aria-label="Elevator floor panel">
+    <div class="label">— Pick your floor —</div>
+    <div class="floors" id="floors"></div>
+    <div class="panelrow">
+      <button class="doorbtn" id="openBtn">◂ ▸ Open doors</button>
+      <button class="doorbtn" id="closeBtn">▸ ◂ Close doors</button>
+    </div>
+    <div class="mocktag">MOJIBA ASÉ WORLD · ELEVEN FLOORS · CONCEPT MOCKUP · AMA</div>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var FLOORS=[
+    {id:'L', name:'The Lobby', sub:'Pick your floor', label:'Lobby'},
+    {id:'1', name:'Identity', sub:'Number 1 · New beginnings · who she is', label:'Identity'},
+    {id:'2', name:'Music', sub:'Number 2 · All her music · Genesis', label:'Music'},
+    {id:'3', name:'Word & Voice', sub:'Number 3 · Dub poetry · the podcast room', label:'Voice'},
+    {id:'4', name:'Her Story & Gallery', sub:'Number 4 · Her life · her books · her art', label:'Story'},
+    {id:'5', name:'Sharing Spiritual', sub:'Number 5 · Scorpio & Mayan destiny · interactive', label:'Sharing'},
+    {id:'6', name:'Wellness', sub:'Number 6 · Self Love · master thyself', label:'Wellness'},
+    {id:'7', name:'Numerology & Ghana', sub:'Number 7 · Ask and know · Akan roots', label:'Numbers'},
+    {id:'8', name:'The Shop', sub:'Number 8 · Finance · empower · money', label:'Shop'},
+    {id:'9', name:'Radio & Theatre', sub:'Number 9 · Service · complete', label:'Radio'},
+    {id:'10', name:'Entertainment', sub:'Number 10 · Joy · play · games', label:'Play'},
+    {id:'11', name:'Roots & Shrine', sub:'Master 11 · Her father · Jamaica', label:'Shrine'}
+  ];
+  var idx=0, travelling=false, soundOn=true;
+  var doors=document.getElementById('doors'), sign=document.getElementById('doorsign');
+  var car=document.getElementById('car'), room=document.getElementById('room');
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- SOUND — Luna's own music box, the same sound as her own website ----------
+     One real file: assets/music-box.mp3. It starts only after the visitor's
+     first tap (never before a tap), plays through twice, fades out over the
+     last few seconds of the second play, then stops for good — no tap ever
+     restarts it after that. The Sound button in the bar silences it at any
+     time. While a room film is playing with its sound on, the box stays
+     paused and resumes only after the film stops. */
+  var musicBox=document.getElementById('musicBox');
+  var MUSIC_VOL=0.5, MUSIC_PLAYS=2, MUSIC_FADE_S=4.5;
+  var musicCycles=0, musicFading=false, musicFadeInt=null, musicDone=false, filmHold=false;
+  if(musicBox) musicBox.volume=MUSIC_VOL;
+  function startMusicBox(){
+    if(!musicBox || musicDone || !soundOn || filmHold) return;
+    if(!musicBox.paused) return;
+    musicFading=false;
+    try{ musicBox.volume=MUSIC_VOL; }catch(e){}
+    try{ var p=musicBox.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+  }
+  function stopMusicBox(){
+    if(!musicBox) return;
+    if(musicFadeInt){ clearInterval(musicFadeInt); musicFadeInt=null; }
+    musicFading=false;
+    try{ musicBox.pause(); musicBox.volume=MUSIC_VOL; }catch(e){}
+  }
+  function finishMusicBox(){
+    /* both plays are through: stop for good and rest the Sound button on off */
+    if(musicFadeInt){ clearInterval(musicFadeInt); musicFadeInt=null; }
+    if(!musicBox) return;
+    try{ musicBox.pause(); musicBox.currentTime=0; musicBox.volume=MUSIC_VOL; }catch(e){}
+    musicFading=false; musicDone=true; soundOn=false;
+    var b=document.getElementById('soundBtn');
+    if(b){ b.setAttribute('aria-pressed','false'); b.textContent='🔇 Sound off'; }
+  }
+  function fadeOutMusicBox(){
+    if(musicFading || !musicBox) return;
+    musicFading=true;
+    var stepMs=150, steps=Math.max(1, Math.round(MUSIC_FADE_S*1000/stepMs));
+    var stepDown=MUSIC_VOL/steps, n=0;
+    musicFadeInt=setInterval(function(){
+      n++;
+      try{ musicBox.volume=Math.max(0, MUSIC_VOL-stepDown*n); }catch(e){}
+      if(n>=steps){ finishMusicBox(); }
+    }, stepMs);
+  }
+  if(musicBox){
+    /* near the end of the second play, begin the fade */
+    musicBox.addEventListener('timeupdate',function(){
+      if(musicFading || musicDone || filmHold || musicBox.paused) return;
+      if(musicCycles>=MUSIC_PLAYS-1 && musicBox.duration &&
+         musicBox.duration-musicBox.currentTime<=MUSIC_FADE_S+0.3){
+        fadeOutMusicBox();
+      }
+    });
+    /* one full play done: start the next, until both are through */
+    musicBox.addEventListener('ended',function(){
+      if(!soundOn || musicDone){ finishMusicBox(); return; }
+      musicCycles++;
+      if(musicCycles<MUSIC_PLAYS){
+        try{ musicBox.currentTime=0; }catch(e){}
+        try{ var p=musicBox.play(); if(p&&p.catch) p.catch(function(){}); }catch(e){}
+      } else { finishMusicBox(); }
+    });
+  }
+  /* the first tap anywhere starts the box — the sound never plays before a tap */
+  document.addEventListener('pointerdown',function(){ startMusicBox(); });
+  document.addEventListener('keydown',function(){ startMusicBox(); });
+
+  /* room films: while a film plays with its sound on, the box stays paused;
+     it resumes only once no film is playing any more */
+  document.querySelectorAll('video').forEach(function(v){
+    function filmStarts(){
+      if(v.muted || !musicBox || musicBox.paused || musicDone) return;
+      filmHold=true;
+      if(musicFadeInt){ clearInterval(musicFadeInt); musicFadeInt=null; }
+      musicFading=false;
+      try{ musicBox.pause(); musicBox.volume=MUSIC_VOL; }catch(e){}
+    }
+    function filmStops(){
+      if(!filmHold) return;
+      var anyPlaying=false;
+      document.querySelectorAll('video').forEach(function(x){ if(!x.paused && !x.ended) anyPlaying=true; });
+      if(anyPlaying) return;
+      filmHold=false;
+      startMusicBox();
+    }
+    v.addEventListener('play',filmStarts);
+    v.addEventListener('volumechange',function(){ if(!v.paused) filmStarts(); });
+    v.addEventListener('pause',filmStops);
+    v.addEventListener('ended',filmStops);
+  });
+
+  /* panel buttons */
+  var wrap=document.getElementById('floors');
+  FLOORS.forEach(function(f,i){
+    var b=document.createElement('button');
+    b.className='fbtn'+(i===0?' here':''); b.dataset.i=i;
+    b.setAttribute('aria-label','Go to floor '+f.id+': '+f.name);
+    b.innerHTML='<span class="n">'+f.id+'</span><span class="t">'+f.label+'</span>';
+    b.addEventListener('click',function(){ goTo(i); });
+    wrap.appendChild(b);
+  });
+  var btns=wrap.querySelectorAll('.fbtn');
+
+  /* lobby pick-your-floor grid */
+  var pick=document.getElementById('pickGrid');
+  FLOORS.slice(1).forEach(function(f){
+    var b=document.createElement('button');
+    b.className='pickbtn';
+    b.innerHTML='<b>Floor '+f.id+' — '+f.name+'</b><span>'+f.sub+'</span>';
+    b.addEventListener('click',function(){
+      var i=FLOORS.findIndex(function(x){return x.id===f.id;});
+      if(i>=0) goTo(i);
+    });
+    pick.appendChild(b);
+  });
+
+  /* ---------- DOORS ---------- */
+  function closeDoors(cb){
+    if(doors.classList.contains('closed')){ if(cb) cb(); return; }
+    doors.classList.add('closed');
+    setTimeout(cb||function(){}, reduced?60:700);
+  }
+  function openDoors(){
+    if(!doors.classList.contains('closed')) return;
+    doors.classList.remove('closed');
+    setTimeout(function(){ sign.classList.remove('show'); }, reduced?60:500);
+  }
+
+  /* ---------- TRAVEL ---------- */
+  function setFloor(i){
+    idx=i;
+    document.querySelectorAll('.floor').forEach(function(el){
+      el.classList.toggle('active', el.dataset.floor===FLOORS[i].id);
+    });
+    btns.forEach(function(b,j){ b.classList.toggle('here', j===i); });
+    led.textContent=FLOORS[i].id;
+    indName.textContent=FLOORS[i].name;
+    indSub.textContent=FLOORS[i].sub;
+    room.scrollTop=0;
+    document.querySelectorAll('video').forEach(function(v){ try{ v.pause(); }catch(e){} });
+  }
+  function goTo(i){
+    if(travelling) return;
+    if(i===idx){
+      sign.textContent='You are already here'; sign.classList.add('show');
+      closeDoors(function(){ setTimeout(openDoors, 500); });
+      return;
+    }
+    travelling=true;
+    var goingUp=i>idx;
+    sign.textContent=(goingUp?'▲ Going up':'▼ Going down')+' · · · '+FLOORS[i].name;
+    sign.classList.add('show');
+    closeDoors(function(){
+      arrUp.classList.toggle('on', goingUp); arrDn.classList.toggle('on', !goingUp);
+      car.classList.add('travelling');
+      var step=idx, dir=goingUp?1:-1, steps=Math.abs(i-idx);
+      var tickMs=reduced?40:Math.max(110, Math.min(280, 900/steps));
+      var iv=setInterval(function(){
+        step+=dir; led.textContent=FLOORS[step].id;
+        if(step===i){ clearInterval(iv);
+          setTimeout(function(){
+            car.classList.remove('travelling');
+            arrUp.classList.remove('on'); arrDn.classList.remove('on');
+            setFloor(i);
+            sign.textContent=FLOORS[i].id+' · '+FLOORS[i].name;
+            setTimeout(openDoors, 260);
+            travelling=false;
+          }, 180);
+        }
+      }, tickMs);
+    });
+  }
+
+  document.querySelectorAll('[data-goto]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var id=b.dataset.goto;
+      var i=FLOORS.findIndex(function(f){return f.id===id;});
+      if(i>=0) goTo(i);
+    });
+  });
+  document.getElementById('openBtn').addEventListener('click',function(){
+    if(travelling) return;
+    if(doors.classList.contains('closed')){ openDoors(); }
+    else { sign.textContent='Doors closing'; sign.classList.add('show'); closeDoors(function(){ setTimeout(openDoors, 350); }); }
+  });
+  document.getElementById('closeBtn').addEventListener('click',function(){
+    if(!travelling){ sign.textContent='Doors closing'; sign.classList.add('show'); closeDoors(function(){ setTimeout(openDoors,700); }); }
+  });
+
+  /* sound toggle — always visible; silences the music box at any time */
+  var sb=document.getElementById('soundBtn');
+  sb.addEventListener('click',function(){
+    if(musicDone) return;   /* both plays are through — the box stays silent for good */
+    soundOn=!soundOn;
+    sb.setAttribute('aria-pressed', soundOn?'true':'false');
+    sb.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';
+    if(soundOn){ startMusicBox(); }
+    else { stopMusicBox(); }
+  });
+
+  /* ---------- SPLASH : the “enter” tap starts the music box ---------- */
+  var splash=document.getElementById('splash');
+  document.getElementById('enterBtn').addEventListener('click',function(){
+    startMusicBox();      /* this tap is the gesture that unlocks phone audio */
+    splash.classList.add('gone');
+    room.scrollTop=0;
+  });
+  var sl=document.getElementById('sitesLink');
+  if(sl) sl.addEventListener('click',function(e){
+    e.preventDefault();
+    startMusicBox();
+    splash.classList.add('gone');
+    setTimeout(function(){
+      var t=document.getElementById('sites43');
+      if(t) t.scrollIntoView({behavior:reduced?'auto':'smooth'});
+    },80);
+  });
+
+  /* ---------- FLOOR 5 INTERACTIVES ---------- */
+  document.querySelectorAll('.candle').forEach(function(c){
+    c.addEventListener('click',function(){
+      c.classList.add('lit');
+      c.querySelector('.fact').textContent=c.dataset.fact;
+    });
+  });
+  var cib=document.getElementById('cibBtn');
+  if(cib) cib.addEventListener('click',function(){
+    document.getElementById('cibFact').textContent='Cib, the vulture, clears what is finished so life can begin again — the karmic cleanser. That is her work: people come to her for healing, and she helps them let the old go.';
+  });
+  document.querySelectorAll('[data-share]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var done=function(msg){ b.textContent=msg; setTimeout(function(){ b.textContent='↗ Share this room'; },2600); };
+      if(navigator.share){
+        navigator.share({title:'Mojiba Ase World — Floor 5, Sharing Spiritual', text:'Mojiba Ase World — the Scorpio room and Mayan destiny floor. Come share, listen, take part.'}).then(function(){ done('✓ Shared — thank you'); },function(){ done('↗ Share this room'); });
+      } else { done('Tell a friend: Mojiba Ase World, Floor 5 💚'); }
+    });
+  });
+
+  /* ---------- KINGSTON TIME (live clock) & TEMPERATURE (open-meteo, Kingston) ---------- */
+  function ksClock(){
+    try{
+      var s=new Intl.DateTimeFormat('en-JM',{timeZone:'America/Jamaica',weekday:'short',hour:'numeric',minute:'2-digit',second:'2-digit'}).format(new Date());
+      var el=document.getElementById('ksTime'); if(el) el.textContent=s;
+    }catch(e){}
+  }
+  ksClock(); setInterval(ksClock,1000);
+  try{
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=17.997&longitude=-76.793&current=temperature_2m')
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        var el=document.getElementById('ksTemp');
+        if(el&&j&&j.current) el.textContent=Math.round(j.current.temperature_2m)+'°C in Kingston now (open-meteo)';
+      })
+      .catch(function(){ var el=document.getElementById('ksTemp'); if(el) el.textContent='temperature unavailable just now'; });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
